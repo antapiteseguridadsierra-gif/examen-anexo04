@@ -2,48 +2,68 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
 <title>Anexo 04 · Inducción y orientación básica · Evaluación</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* ====== COLORES (cámbialos aquí si deseas otra paleta) ====== */
 :root{
-  --paper:#F2F4F6;--card:#FFFFFF;--ink:#0F1B2D;--muted:#5A6678;--line:#D5DAE1;
-  --hv:#DCE600;--hv-dark:#B8C000;--ok:#17784A;--ok-bg:#E4F4EB;
-  --warn:#B45309;--warn-bg:#FEF3C7;--bad:#B3261E;--bad-bg:#FBE8E6;
+  --paper:#EEF2F6;--card:#FFFFFF;--ink:#0B1F3A;--ink2:#16355F;--muted:#5A6678;--line:#D3DAE3;
+  --hv:#F5C400;--hv-dark:#D9A900;--hv-soft:#FFF8DB;
+  --ok:#17784A;--ok-bg:#E4F4EB;--warn:#B45309;--warn-bg:#FEF3C7;--bad:#B3261E;--bad-bg:#FBE8E6;
   --head:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
   --body:Barlow,"Segoe UI",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;min-height:100vh}
-.wrap{max-width:740px;margin:0 auto;padding:0 16px 48px}
-header.top{background:var(--ink);color:#fff;border-bottom:6px solid var(--hv)}
-header.top .in{max-width:740px;margin:0 auto;padding:18px 16px}
-header.top h1{font-family:var(--head);font-weight:700;font-size:26px;line-height:1.1;margin:0}
-header.top p{margin:4px 0 0;color:#B9C3D3;font-size:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;margin-top:20px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+header.top{background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;border-bottom:6px solid var(--hv)}
+header.top .in{max-width:760px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;display:flex;align-items:center;gap:14px}
+header.top .logo{flex:0 0 auto;background:#fff;border-radius:10px;padding:4px 8px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+header.top .logo img{display:block;height:58px;width:auto}
+@media(max-width:560px){header.top .in{flex-direction:column;align-items:flex-start;gap:10px}header.top .logo img{height:64px}header.top h1{font-size:22px}}
+header.top h1{font-family:var(--head);font-weight:700;font-size:25px;line-height:1.1;margin:0}
+header.top p{margin:4px 0 0;color:#B9C6DA;font-size:14px}
+.userbar{max-width:760px;margin:0 auto;padding:8px 16px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.userbar b{color:var(--ink)}
+.linkbtn{background:none;border:none;color:var(--ink2);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-top:20px;box-shadow:0 2px 10px rgba(11,31,58,.06)}
+.card.accent{border-top:5px solid var(--hv)}
 h2{font-family:var(--head);font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:700}
 .lead{color:var(--muted);margin:0 0 18px}
 label.f{display:block;font-weight:600;margin:14px 0 4px}
-input[type=text],input[type=tel],textarea,select{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
-input[type=text]:focus,input[type=tel]:focus,textarea:focus,select:focus{outline:3px solid var(--hv);border-color:var(--ink)}
+input[type=text],input[type=tel],input[type=password],textarea,select{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--hv);border-color:var(--ink)}
+input:disabled,select:disabled{background:#F1F3F6;color:#44505F}
 textarea{resize:vertical;min-height:80px}
-.btn{font-family:var(--head);font-weight:700;font-size:20px;padding:12px 26px;border-radius:6px;border:2px solid var(--ink);background:var(--hv);color:var(--ink);cursor:pointer;transition:background .15s}
+.pw{position:relative}.pw input{padding-right:84px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:#EEF2F6;border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.btn{font-family:var(--head);font-weight:700;font-size:20px;padding:12px 26px;border-radius:8px;border:2px solid var(--ink);background:var(--hv);color:var(--ink);cursor:pointer;transition:background .15s,transform .05s}
 .btn:hover:not(:disabled){background:var(--hv-dark)}
+.btn:active:not(:disabled){transform:translateY(1px)}
 .btn:disabled{background:#E6E9ED;border-color:var(--line);color:#8A94A3;cursor:not-allowed}
 .btn.sec{background:#fff}
 .btn.wide{width:100%}
 .err{color:var(--bad);font-weight:600;min-height:1.4em;margin:10px 0 0}
 .rules{margin:0 0 18px;padding-left:20px}.rules li{margin:4px 0}
 .hidden{display:none!important}
-.ready{margin-top:18px;padding:16px;border:2px solid var(--ok);background:var(--ok-bg);border-radius:8px}
+.ready{margin-top:18px;padding:16px;border:2px solid var(--ok);background:var(--ok-bg);border-radius:10px}
 .ready p{margin:0 0 12px;font-weight:600;color:var(--ok)}
+.resume{margin-top:18px;padding:16px;border:2px solid var(--warn);background:var(--warn-bg);border-radius:10px}
+.resume p{margin:0 0 12px;font-weight:600;color:var(--warn)}
+.chip{display:inline-block;font-family:var(--head);font-weight:700;font-size:14px;padding:3px 10px;border-radius:999px;background:var(--hv-soft);border:1.5px solid var(--hv-dark);color:var(--ink);margin:2px 4px 2px 0}
 .prog{display:flex;align-items:center;gap:12px;margin-top:20px}
 .prog .t{font-family:var(--head);font-weight:600;font-size:18px;white-space:nowrap}
 .bar{flex:1;height:10px;background:#DDE2E8;border-radius:5px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ink),var(--ink2));width:0;transition:width .25s}
 .tema{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
 .tipo-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:8px;font-family:var(--head)}
 .tipo-multiple{background:#E8F0FE;color:#1A56DB}
@@ -52,14 +72,12 @@ textarea{resize:vertical;min-height:80px}
 .tipo-iperc{background:#E4F4EB;color:#17784A}
 .tipo-open{background:#FBE8E6;color:#B3261E}
 .qtext{font-family:var(--head);font-weight:600;font-size:23px;line-height:1.25;margin:0 0 16px}
-/* Opción múltiple */
-.opt{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1.5px solid var(--line);border-radius:6px;margin-bottom:10px;cursor:pointer;background:#fff;position:relative}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1.5px solid var(--line);border-radius:8px;margin-bottom:10px;cursor:pointer;background:#fff;position:relative}
 .opt:hover{border-color:var(--ink)}
 .opt input{position:absolute;opacity:0}
 .opt .k{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--head);font-weight:700;font-size:16px}
-.opt.sel{border-color:var(--ink);background:#FBFCE6;box-shadow:inset 4px 0 0 var(--hv-dark)}
+.opt.sel{border-color:var(--ink);background:var(--hv-soft);box-shadow:inset 4px 0 0 var(--hv-dark)}
 .opt.sel .k{background:var(--ink);color:var(--hv)}
-/* V/F */
 .vf-stmt{background:#FFFBEB;border:1.5px solid var(--hv-dark);border-radius:8px;padding:14px 16px;margin-bottom:14px}
 .vf-stmt p{margin:0 0 10px;font-weight:600;font-size:16px}
 .vf-btns{display:flex;gap:10px}
@@ -67,15 +85,12 @@ textarea{resize:vertical;min-height:80px}
 .vf-btn:hover{border-color:var(--ink)}
 .vf-btn.sel-v{background:#E4F4EB;border-color:var(--ok);color:var(--ok)}
 .vf-btn.sel-f{background:#FBE8E6;border-color:var(--bad);color:var(--bad)}
-/* Relacionar */
 .rel-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-@media(max-width:520px){.rel-wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.rel-wrap{grid-template-columns:1fr}}
 .rel-col h4{font-family:var(--head);font-size:15px;margin:0 0 8px;color:var(--muted)}
-.rel-item{padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;margin-bottom:8px;font-size:15px}
+.rel-item{padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;margin-bottom:8px;font-size:15px}
 .rel-item b{display:block;font-family:var(--head);font-size:16px;color:var(--ink)}
 .rel-select{width:100%;margin-top:6px;padding:7px;border:1.5px solid var(--line);border-radius:5px;font:inherit;font-size:14px}
-.rel-select:focus{outline:2px solid var(--hv)}
-/* IPERC */
 .iperc-wrap{overflow-x:auto;margin:12px 0}
 .iperc-tbl{width:100%;border-collapse:collapse;font-size:14px}
 .iperc-tbl th{background:var(--ink);color:#fff;padding:8px 10px;text-align:center;font-family:var(--head);font-weight:600}
@@ -87,11 +102,11 @@ textarea{resize:vertical;min-height:80px}
 .nivel-alto{background:#FBE8E6;color:#B3261E}
 .nivel-critico{background:#7B1D1D;color:#fff}
 .leyenda-iperc{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
-/* Open */
-.open-q{background:#FBFCE6;border:1.5px solid var(--hv-dark);border-radius:8px;padding:16px;margin-bottom:10px}
+.open-q{background:var(--hv-soft);border:1.5px solid var(--hv-dark);border-radius:8px;padding:16px;margin-bottom:10px}
 .open-q .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
-/* Resultado */
-.nav{display:flex;justify-content:flex-end;margin-top:14px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.nav .btn{flex:1;max-width:220px}
+#b-ant:disabled{visibility:hidden}
 .score{display:flex;align-items:baseline;gap:8px;font-family:var(--head)}
 .score b{font-size:84px;line-height:1;font-weight:700}
 .score span{font-size:30px;color:var(--muted)}
@@ -105,46 +120,122 @@ textarea{resize:vertical;min-height:80px}
 .sso-msg.no{background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad)}
 dl.dat{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 dl.dat dt{color:var(--muted)}dl.dat dd{margin:0;font-weight:600}
-.rev{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-top:10px}
+.rev{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:10px}
 .rev.ok{border-left:6px solid var(--ok)}.rev.no{border-left:6px solid var(--bad)}.rev.warn{border-left:6px solid var(--warn)}
 .rev p{margin:0 0 4px;font-weight:600}
 .rev .r{font-size:15px;margin:2px 0}
 .rev .r.b{color:var(--bad)}.rev .r.g{color:var(--ok)}.rev .r.w{color:var(--warn)}
-.intento-badge{display:inline-block;background:var(--ink);color:var(--hv);font-family:var(--head);font-weight:700;font-size:13px;padding:3px 10px;border-radius:4px;margin-bottom:10px}
+.intento-badge{display:inline-block;background:var(--ink);color:var(--hv);font-family:var(--head);font-weight:700;font-size:13px;padding:3px 10px;border-radius:4px;margin:0 6px 10px 0}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
-@media(max-width:480px){.qtext{font-size:20px}.score b{font-size:64px}.card{padding:16px}}
-@media print{header.top,.btn,.noprint{display:none!important}body{background:#fff}.card{border:none;padding:0}}
+@media(max-width:480px){.qtext{font-size:20px}.score b{font-size:64px}.card{padding:18px 16px}}
+/* ====== Android / móvil ====== */
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+input,select,textarea,button{font-size:17px}
+input[type=text],input[type=tel],input[type=password],select{min-height:52px}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.btn{min-height:54px;touch-action:manipulation}
+.opt{min-height:56px;align-items:center}
+.vf-btn{min-height:50px}
+.rel-select{min-height:46px}
+@media(max-width:560px){
+  .btn{width:100%}
+  .nav .btn{max-width:none}
+  #s-examen .nav{position:sticky;bottom:0;margin:14px -16px -18px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,.85),#fff 30%);border-top:1px solid var(--line);border-radius:0 0 12px 12px}
+}
+body.locked{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body.locked textarea,body.locked input{user-select:text;-webkit-user-select:text}
+.examtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn-emg{font-family:var(--head);font-weight:700;font-size:15px;border:2px solid var(--bad);color:var(--bad);background:#fff;border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer}
+.btn-emg:disabled{opacity:.45;cursor:not-allowed}
+.lockinfo{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.lockinfo i{width:10px;height:10px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 0 3px rgba(23,120,74,.2)}
+.nivel4{background:#7B1D1D;color:#fff;border-color:#7B1D1D}
+.attempts{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.blocked{margin-top:16px;padding:16px;border:2px solid var(--bad);background:var(--bad-bg);border-radius:10px;color:var(--bad);font-weight:600}
+/* ====== Ventanas (aviso / emergencia) ====== */
+.modal{position:fixed;inset:0;background:rgba(6,16,32,.72);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+@media(min-width:620px){.modal{align-items:center;padding:20px}}
+.modal .box{background:#fff;width:100%;max-width:620px;max-height:92vh;display:flex;flex-direction:column;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 -6px 30px rgba(0,0,0,.3)}
+@media(min-width:620px){.modal .box{border-radius:16px}}
+.modal .mh{background:linear-gradient(135deg,var(--ink),var(--ink2));color:#fff;padding:16px 20px;border-bottom:5px solid var(--hv)}
+.modal .mh h3{margin:0;font-family:var(--head);font-size:22px}
+.modal .mh p{margin:2px 0 0;color:#B9C6DA;font-size:14px}
+.modal .mb{padding:16px 20px;overflow-y:auto;font-size:15.5px;line-height:1.55}
+.modal .mb h4{font-family:var(--head);font-size:17px;margin:14px 0 4px}
+.modal .mb ol,.modal .mb ul{padding-left:20px;margin:6px 0}
+.modal .mb li{margin:4px 0}
+.modal .mf{padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#FAFBFC}
+.modal .mf .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-bottom:12px;font-size:15px}
+.modal .mf .chk input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--ink)}
+.modal .mf .row{display:flex;gap:10px}
+.modal .mf .row .btn{flex:1}
+.scrollhint{font-size:13px;color:var(--warn);font-weight:600;margin:0 0 8px}
+.warnbox{background:var(--bad-bg);border:2px solid var(--bad);color:var(--bad);border-radius:10px;padding:12px 14px;font-weight:600;margin:8px 0}
+@media print{.modal,.examtop,.userbar,.btn,.noprint{display:none!important}header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.card{border:none;padding:0;box-shadow:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
-  <h1>Anexo 04 · Inducción y orientación básica</h1>
-  <p>Evaluación del Área de Seguridad · D.S. 024-2016-EM y modificatoria D.S. 023-2017-EM</p>
+  <div class="logo"><img src="data:image/webp;base64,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" alt="Sierra Antapite – Minería sostenible"></div>
+  <div>
+    <h1>Anexo 04 · Inducción y orientación básica</h1>
+    <p>Evaluación del Área de Seguridad · D.S. 024-2016-EM y modificatoria D.S. 023-2017-EM</p>
+  </div>
 </div></header>
+<div class="userbar hidden" id="userbar"><span>Sesión: <b id="ubDni"></b></span><button class="linkbtn noprint" id="b-salir">Cerrar sesión</button></div>
 <main class="wrap">
 
+<!-- LOGIN -->
+<section id="s-login" class="card accent">
+  <h2>Ingreso del colaborador</h2>
+  <p class="lead">Tu <b>usuario</b> y tu <b>contraseña</b> son tu número de <b>DNI</b> (8 dígitos).</p>
+  <form id="f-login" autocomplete="off" novalidate>
+    <label class="f" for="lgUser">Usuario (DNI)</label>
+    <input id="lgUser" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Ej: 45879632">
+    <label class="f" for="lgPass">Contraseña (DNI)</label>
+    <div class="pw">
+      <input id="lgPass" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••••••">
+      <button type="button" id="b-verpw">Mostrar</button>
+    </div>
+    <p class="err" id="e-login" role="alert"></p>
+    <button class="btn wide" type="submit">Ingresar</button>
+  </form>
+</section>
+
 <!-- INICIO -->
-<section id="s-inicio" class="card">
+<section id="s-inicio" class="card accent hidden">
   <h2>Datos del colaborador</h2>
-  <p class="lead">Completa tus datos. El sistema adaptará algunas preguntas a tu área de trabajo.</p>
+  <p class="lead">Elige tu área y tu puesto: las preguntas y su dificultad se adaptan a tu trabajo y a tu cargo.</p>
+  <div class="attempts" id="attempts"></div>
   <ul class="rules">
-    <li>Son <b>20 preguntas</b> en total: <b>16 aleatorias</b> (opción múltiple, V/F, relacionar) + <b>4 especiales</b> obligatorias.</li>
-    <li>Cada respuesta correcta vale 1 punto. Nota sobre 20.</li>
-    <li>Apruebas con <b>16 puntos o más</b>.</li>
-    <li>El 2.° intento tendrá preguntas <b>diferentes</b> al primero.</li>
+    <li>Son <b>20 preguntas</b> sobre los temas del <b>Anexo 04 (D.S. 024-2016-EM)</b>: 16 aleatorias (normativa, IPERC, PETS/PETAR, trabajos de alto riesgo, higiene, señalización, primeros auxilios y emergencias) + <b>4 especiales</b> obligatorias.</li>
+    <li>Cada respuesta correcta vale 1 punto. Nota sobre 20. Apruebas con <b>16 puntos o más</b>.</li>
+    <li>Tienes como máximo <b>2 intentos</b>. El 2.° intento tendrá preguntas <b>diferentes</b> y también se aprueba con <b>16</b>.</li>
+    <li>Una vez iniciado, <b>no puedes salir del examen</b>: si sales de la página se cierra y se califica con lo respondido.</li>
   </ul>
   <label class="f" for="nombre">Apellidos y nombres</label>
   <input id="nombre" type="text" autocomplete="name">
   <label class="f" for="dni">DNI</label>
-  <input id="dni" type="tel" inputmode="numeric" maxlength="8" autocomplete="off">
+  <input id="dni" type="tel" disabled>
   <label class="f" for="empresa">Empresa (titular / contratista / conexa)</label>
   <input id="empresa" type="text" autocomplete="organization">
-  <label class="f" for="cargo">Ocupación</label>
-  <input id="cargo" type="text" autocomplete="off">
-  <label class="f" for="area">Área de trabajo</label>
-  <input id="area" type="text" autocomplete="off"
-    placeholder="Ej: Mina, Cocina, Construcción civil, Planta, Mantenimiento...">
+  <label class="f" for="areaSel">Área de trabajo</label>
+  <select id="areaSel"><option value="">-- Selecciona tu área --</option></select>
+  <label class="f" for="puestoSel">Puesto / ocupación</label>
+  <select id="puestoSel" disabled><option value="">-- Primero elige tu área --</option></select>
+  <div id="otroBox" class="grid2 hidden">
+    <div><label class="f" for="puestoOtro">Escribe tu puesto</label><input id="puestoOtro" type="text" autocomplete="off"></div>
+    <div><label class="f" for="nivelOtro">Tipo de puesto</label>
+      <select id="nivelOtro">
+        <option value="">-- Selecciona --</option>
+        <option value="1">Ayudante / peón / operativo / servicios</option>
+        <option value="2">Operador / técnico / oficial / conductor</option>
+        <option value="3">Supervisor / ingeniero / jefe de guardia / inspector</option>
+        <option value="4">Superintendente / gerente / jefe de área</option>
+      </select></div>
+  </div>
   <p class="err" id="e-inicio" role="alert"></p>
+  <div class="blocked hidden" id="bloqueo"></div>
   <button class="btn wide" id="b-elegir">Elegir mis preguntas</button>
   <div class="ready hidden" id="ready">
     <p id="readyTxt"></p>
@@ -153,27 +244,37 @@ dl.dat dt{color:var(--muted)}dl.dat dd{margin:0;font-weight:600}
   <p class="note" id="estadoBanco"></p>
 </section>
 
+<!-- EXAMEN EN CURSO -->
+<section id="s-resume" class="card accent hidden">
+  <h2>Tienes un examen en curso</h2>
+  <div class="resume"><p id="resumeTxt"></p>
+    <button class="btn wide" id="b-continuar">Continuar mi examen</button></div>
+</section>
+
 <!-- EXAMEN -->
 <section id="s-examen" class="hidden">
+  <div class="examtop"><span class="lockinfo"><i></i>Examen protegido · no salgas de esta pantalla</span>
+    <button class="btn-emg" id="b-emg" type="button">🚨 Salida por emergencia</button></div>
   <div class="prog"><span class="t" id="pTxt"></span><div class="bar"><i id="pBar"></i></div></div>
   <div class="card">
-    <span class="intento-badge" id="intentoBadge"></span>
+    <span class="intento-badge" id="intentoBadge"></span><span class="intento-badge" id="nivelBadge"></span>
     <p class="tema" id="qTema"></p>
     <span class="tipo-badge" id="qTipoBadge"></span>
     <p class="qtext" id="qTxt"></p>
     <div id="qOpts"></div>
-    <div class="nav"><button class="btn" id="b-sig" disabled>Siguiente</button></div>
+    <div class="nav"><button class="btn sec" id="b-ant" type="button">‹ Atrás</button><button class="btn" id="b-sig" disabled>Siguiente ›</button></div>
   </div>
 </section>
 
 <!-- RESULTADO -->
 <section id="s-result" class="hidden">
-  <div class="card">
+  <div class="card accent">
     <h2>Tu resultado</h2>
     <span class="intento-badge" id="rIntentoBadge"></span>
     <div class="score"><b id="rNota">0</b><span>/ 20</span></div>
     <div class="status" id="rEstado"></div>
     <div class="sso-msg" id="rMsgSSO"></div>
+    <div class="warnbox hidden" id="rMotivo"></div>
     <dl class="dat">
       <dt>Colaborador</dt><dd id="dNom"></dd>
       <dt>DNI</dt><dd id="dDni"></dd>
@@ -194,514 +295,864 @@ dl.dat dt{color:var(--muted)}dl.dat dd{margin:0;font-weight:600}
 </section>
 </main>
 
+<!-- AVISO PREVIO: REGLAS Y PRIVACIDAD -->
+<div class="modal hidden" id="m-aviso" role="dialog" aria-modal="true" aria-labelledby="avTit">
+  <div class="box">
+    <div class="mh"><h3 id="avTit">Antes de empezar: reglas del examen y privacidad</h3><p>Lee todo el aviso hasta el final para poder aceptar.</p></div>
+    <div class="mb" id="avBody">
+      <h4>1. Reglas del examen</h4>
+      <ol>
+        <li>El examen tiene <b>20 preguntas</b> y se aprueba con <b>16</b>. Tienes como máximo <b>2 intentos</b>; en ambos la nota mínima es 16.</li>
+        <li>El examen se abrirá en <b>pantalla completa</b> y la pantalla se mantendrá encendida.</li>
+        <li><b>No puedes salir del examen.</b> Si cambias de aplicación, abres otra pestaña, vas al inicio del celular, recargas o cierras la página, el examen <b>se cerrará automáticamente</b>, se guardarán tus respuestas y <b>esa será tu nota</b>. Las preguntas sin responder cuentan como incorrectas.</li>
+        <li>Está prohibido usar otras aplicaciones, buscadores, asistentes o la ayuda de otras personas.</li>
+        <li>Puedes usar el botón <b>«Atrás»</b> para revisar y corregir tus respuestas anteriores antes de terminar.</li>
+      </ol>
+      <h4>2. Salida por emergencia</h4>
+      <p>Solo en caso de <b>emergencia real</b> (alarma, evacuación, atención médica) usa el botón <b>🚨 Salida por emergencia</b>. Se puede usar <b>una sola vez</b> por examen: tus respuestas quedan guardadas y, al volver a ingresar con tu DNI, continuarás desde la misma pregunta. El área de SSO puede verificar el motivo.</p>
+      <h4>3. Privacidad y tratamiento de datos personales</h4>
+      <p>En cumplimiento de la <b>Ley N.° 29733, Ley de Protección de Datos Personales</b>, y su reglamento, te informamos que tus datos (apellidos y nombres, DNI, empresa, área, puesto, fecha, intento y nota) serán registrados por el Área de Seguridad y Salud Ocupacional de la unidad minera con la única finalidad de <b>acreditar tu inducción y orientación básica (Anexo 04 del D.S. 024-2016-EM)</b> y llevar los registros obligatorios de capacitación.</p>
+      <p>Tus datos no serán compartidos con terceros, salvo requerimiento de la autoridad competente (fiscalización). Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición acercándote al Área de SSO.</p>
+      <h4>4. Declaración</h4>
+      <p>Declaro que responderé el examen de manera personal, honesta y sin ayuda, y que he leído y acepto las reglas del examen y el tratamiento de mis datos personales.</p>
+    </div>
+    <div class="mf">
+      <p class="scrollhint" id="avHint">⬇ Desliza hasta el final del aviso para habilitar la aceptación.</p>
+      <label class="chk"><input type="checkbox" id="avChk" disabled> He leído y acepto las reglas del examen y la política de privacidad.</label>
+      <div class="row"><button class="btn sec" id="avNo" type="button">Cancelar</button><button class="btn" id="avSi" type="button" disabled>Acepto, empezar</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMAR SALIDA POR EMERGENCIA -->
+<div class="modal hidden" id="m-emg" role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="mh"><h3>🚨 Salida por emergencia</h3><p>Úsala solo ante una emergencia real.</p></div>
+    <div class="mb"><p>Tus respuestas quedarán guardadas y podrás <b>continuar una sola vez</b> desde la misma pregunta al volver a ingresar con tu DNI.</p>
+      <p><b>Esta opción solo se puede usar 1 vez por examen.</b> Si vuelves a salir, el examen se cerrará y se calificará.</p></div>
+    <div class="mf"><div class="row"><button class="btn sec" id="emgNo" type="button">Seguir con el examen</button><button class="btn" id="emgSi" type="button" style="background:var(--bad);border-color:var(--bad);color:#fff">Salir por emergencia</button></div></div>
+  </div>
+</div>
+
 <script>
 /* ======================================================
    CONFIGURACIÓN
 ====================================================== */
 const CONFIG = {
-  TOTAL_OPCION: 16,
+  TOTAL_OPCION: 16,      // preguntas aleatorias (+4 especiales = 20)
   NOTA_MINIMA: 16,
   NOTA_OBSERVACION: 13,
+  // Distribución de las 16 preguntas aleatorias (centrada en los temas del Anexo 04)
+  DIST: {core:9, rc:3, fuego:3, area:1},
   WEBAPP_URL: "https://script.google.com/macros/s/AKfycbxocAJPMDm-DNKNLH41gNmxQ8tUgDiQQV2RfWTl2st3Waro_tEUfcVMScyVcCyCZp6BSg/exec"
 };
 
 /* ======================================================
-   DETECCIÓN DE ÁREA
+   ÁREAS Y PUESTOS  (nivel: 1 básico · 2 intermedio · 3 avanzado · 4 gerencial/experto)
 ====================================================== */
-function detectarArea(texto){
-  const t = texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-  if(/mina|labor|subterran|galeria|tajeo|voladura|perfor/.test(t)) return "mina";
-  if(/cocin|aliment|comedor|nutrici|refectorio/.test(t)) return "cocina";
-  if(/construcc|civil|obra|edificac|concreto|encofr/.test(t)) return "construccion";
-  if(/plant|proceso|beneficio|flotac|moliend|chancad|hidrometal/.test(t)) return "planta";
-  if(/mantenim|mecanico|electrico|taller|soldad/.test(t)) return "mantenimiento";
-  if(/almac|logistic|bodega|despacho/.test(t)) return "almacen";
-  return "general";
-}
+const AREAS = {
+  mina:{label:"Operación mina (interior mina)",puestos:[
+    ["Peón de mina",1],["Ayudante de mina",1],["Ayudante de perforista",1],["Perforista",2],["Desatador",2],
+    ["Operador de scoop",2],["Operador de jumbo / bolter",2],["Cargador / disparador",2],["Motorista / operador de locomotora",2],
+    ["Bodeguero de polvorín",2],["Capataz",3],["Jefe de guardia",3],["Supervisor / ingeniero de mina",3],["Ingeniero de operaciones mina",3],
+    ["Superintendente / jefe de mina",4],["Gerente de operaciones / gerente de unidad",4]]},
+  geomecanica:{label:"Geomecánica y sostenimiento",puestos:[
+    ["Ayudante de geomecánica / sostenimiento",1],["Técnico geomecánico / mapeador",2],["Operador de shotcrete / lanzador",2],
+    ["Enmallador / instalador de pernos",2],["Ingeniero geomecánico",3],["Jefe / superintendente de geomecánica",4]]},
+  ventilacion:{label:"Ventilación",puestos:[
+    ["Ayudante de ventilación",1],["Técnico de ventilación / monitoreo de gases",2],["Ingeniero de ventilación",3],["Jefe de ventilación",4]]},
+  planta:{label:"Planta concentradora / procesos / laboratorio",puestos:[
+    ["Ayudante de planta",1],["Operador de chancado",2],["Operador de molienda",2],["Operador de flotación / cianuración",2],
+    ["Operador de filtrado / relaves",2],["Analista de laboratorio químico / metalúrgico",2],["Jefe de guardia de planta",3],["Supervisor / ingeniero de procesos",3],
+    ["Superintendente / jefe de planta",4],["Gerente de procesos",4]]},
+  mant_mecanico:{label:"Mantenimiento mecánico (mina / planta)",puestos:[
+    ["Ayudante mecánico",1],["Mecánico de equipos",2],["Soldador",2],["Lubricador / engrasador",2],["Llantero",2],
+    ["Supervisor / ingeniero de mantenimiento",3],["Superintendente / jefe de mantenimiento",4]]},
+  mant_electrico:{label:"Mantenimiento eléctrico e instrumentación",puestos:[
+    ["Ayudante electricista",1],["Electricista",2],["Instrumentista",2],["Supervisor / ingeniero electricista",3],["Jefe / superintendente eléctrico",4]]},
+  cocina:{label:"Cocina y comedor (concesionaria de alimentos)",puestos:[
+    ["Ayudante de cocina",1],["Mozo / personal de comedor",1],["Lavaplatos / steward",1],["Panadero / pastelero",2],
+    ["Cocinero",2],["Chef / jefe de cocina",2],["Nutricionista / administrador de concesionaria",3]]},
+  campamento:{label:"Campamentos y hotelería",puestos:[
+    ["Azafata / camarera",1],["Personal de limpieza",1],["Personal de lavandería",1],["Jardinero / mantenimiento de campamento",1],
+    ["Supervisor de hotelería / campamento",2]]},
+  transporte:{label:"Transporte y conductores",puestos:[
+    ["Conductor de camioneta",2],["Conductor de bus / minibús de personal",2],["Conductor de volquete / cisterna",2],
+    ["Supervisor de transporte",3],["Jefe de transporte / flota",4]]},
+  almacen:{label:"Almacén y logística",puestos:[
+    ["Ayudante de almacén",1],["Almacenero",2],["Operador de montacargas",2],["Jefe de almacén / logística",3],["Gerente de logística",4]]},
+  construccion:{label:"Construcción civil y obras",puestos:[
+    ["Peón / obrero",1],["Oficial / operario (albañil, carpintero, fierrero)",2],["Maestro de obra / capataz",2],
+    ["Supervisor / ingeniero de obra",3],["Ingeniero residente",4]]},
+  ingenieria:{label:"Ingeniería, geología y planeamiento",puestos:[
+    ["Ayudante de topografía / portamira",1],["Topógrafo",2],["Muestrero / técnico geólogo",2],["Geólogo",3],
+    ["Ingeniero de planeamiento",3],["Ingeniero de costos / proyectos",3],["Jefe de planeamiento / geología",4],["Superintendente / gerente de ingeniería",4]]},
+  sso:{label:"Seguridad, salud ocupacional y medio ambiente",puestos:[
+    ["Vigía / monitor de seguridad",2],["Paramédico / enfermero",2],["Brigadista / rescatista",2],
+    ["Supervisor / ingeniero de seguridad",3],["Inspector de seguridad",3],["Ingeniero de medio ambiente",3],["Médico ocupacional",3],
+    ["Jefe / superintendente de SSO",4],["Gerente de SSO / gerente del programa de seguridad",4]]},
+  administracion:{label:"Administración, oficinas y servicios generales",puestos:[
+    ["Vigilante / seguridad patrimonial",1],["Personal administrativo",1],["Visitante / practicante",1],
+    ["Asistente (RR.HH., sistemas, contabilidad)",2],["Jefe de área administrativa",3],["Gerente / gerente general",4]]}
+};
+const NIVEL_TXT={1:"Básico",2:"Intermedio",3:"Avanzado",4:"Gerencial / Experto"};
+
+/* Grupos de áreas para filtrar preguntas */
+const T="*";
+const SUB=["mina","geomecanica","ventilacion","ingenieria","sso","mant_mecanico","mant_electrico"]; // ingresan a interior mina
+const IND=["planta","mant_mecanico","mant_electrico","almacen","construccion","sso"];             // industrial / planta / talleres
+const SERV=["cocina","campamento","administracion"];                                              // servicios
+const U=(...g)=>[...new Set(g.flat())];
 
 /* ======================================================
-   BANCO PRINCIPAL — SIN ERGONOMÍA, SIN COMITÉ
-   Tipos: "multiple" | "vf" | "relacionar"
+   BANCO DE PREGUNTAS
+   cat: core (16 temas del formato Anexo 04 – D.S. 024-2016-EM) · rc (trabajos de alto riesgo / riesgos críticos y reglas de oro)
+        fuego (plan de emergencia, fuego y extintores) · area (complemento específico del área, 1 por examen)
+   n: dificultad mínima (1 básico, 2 intermedio, 3 avanzado, 4 gerencial) · ar: áreas ("*" = todas)
+   En opción múltiple la respuesta correcta es la indicada en "a" (se mezclan al mostrar).
 ====================================================== */
-const BANCO = [
+const BANCO=[];
+function M(id,cat,t,n,ar,q,o,a=0){BANCO.push({id,cat,t,n,ar,tipo:"multiple",q,o,a});}
+function VF(id,cat,t,n,ar,q,s){BANCO.push({id,cat,t,n,ar,tipo:"vf",q,stmts:s.map(x=>({s:x[0],correcto:x[1]}))});}
+function R(id,cat,t,n,ar,q,p){BANCO.push({id,cat,t,n,ar,tipo:"relacionar",q,pares:p.map(x=>({izq:x[0],der:x[1]}))});}
+const QVF="Evalúa si cada afirmación es VERDADERA o FALSA:";
 
-/* ---------- NORMATIVA ---------- */
-{id:1,t:"Normativa SSO",tipo:"multiple",
- q:"¿Qué norma aprueba el Reglamento de Seguridad y Salud Ocupacional en Minería vigente?",
- o:["D.S. N.° 024-2016-EM","D.S. N.° 005-2012-TR","D.S. N.° 023-92-EM","Ley N.° 29783"],a:0},
-
-{id:2,t:"Normativa SSO",tipo:"multiple",
- q:"¿Qué norma modificó artículos y anexos del D.S. 024-2016-EM?",
- o:["D.S. N.° 029-2016-EM","D.S. N.° 023-2017-EM","Ley N.° 27444","R.M. N.° 375-2008-TR"],a:1},
-
-{id:3,t:"Normativa SSO",tipo:"multiple",
- q:"El objetivo principal del D.S. 024-2016-EM es:",
- o:["Autorizar concesiones mineras","Sancionar al trabajador accidentado",
-    "Prevenir incidentes, accidentes y enfermedades ocupacionales promoviendo una cultura de prevención",
-    "Regular solo las remuneraciones"],a:2},
-
-{id:4,t:"Normativa SSO",tipo:"multiple",
- q:"¿Quién es el responsable de implementar y mantener el Sistema de Gestión de SSO en la unidad minera?",
- o:["Solo el médico ocupacional","El proveedor de alimentos","El titular de actividad minera","Únicamente el trabajador"],a:2},
-
-{id:5,t:"Normativa SSO",tipo:"multiple",
- q:"El Reglamento Interno de SSO (RISSO) incluye, entre otros:",
- o:["El horario de refrigerio únicamente","Los precios del comedor","La lista de proveedores",
-    "Normas de seguridad y reglas de tránsito de la unidad minera"],a:3},
-
-{id:6,t:"Normativa SSO",tipo:"vf",
- q:"Evalúa si cada afirmación sobre el D.S. 024-2016-EM es VERDADERA o FALSA:",
- stmts:[
-   {s:"El titular de actividad minera puede delegar toda su responsabilidad en SSO a una empresa contratista y quedar exento.",correcto:false},
-   {s:"La Política de SSO debe ser comunicada a todos los trabajadores, incluidos contratistas.",correcto:true}
- ]},
-
-{id:7,t:"Normativa SSO",tipo:"multiple",
- q:"Las reglas de tránsito de la unidad minera son:",
- o:["Solo para vehículos livianos","Solo para visitantes","Opcionales para conductores experimentados",
-    "De cumplimiento obligatorio para todo el personal, visitantes y contratistas"],a:3},
+/* ---------- NORMATIVA (Anexo 04 original) ---------- */
+M(1,"core","Normativa SSO",1,T,"¿Qué norma aprueba el Reglamento de Seguridad y Salud Ocupacional en Minería vigente?",
+ ["D.S. N.° 024-2016-EM","D.S. N.° 005-2012-TR","D.S. N.° 023-92-EM","Ley N.° 29783"],0);
+M(2,"core","Normativa SSO",2,T,"¿Qué norma modificó artículos y anexos del D.S. 024-2016-EM?",
+ ["D.S. N.° 029-2016-EM","D.S. N.° 023-2017-EM","Ley N.° 27444","R.M. N.° 375-2008-TR"],1);
+M(3,"core","Normativa SSO",1,T,"El objetivo principal del D.S. 024-2016-EM es:",
+ ["Autorizar concesiones mineras","Sancionar al trabajador accidentado","Prevenir incidentes, accidentes y enfermedades ocupacionales promoviendo una cultura de prevención","Regular solo las remuneraciones"],2);
+M(4,"core","Normativa SSO",2,T,"¿Quién es el responsable de implementar y mantener el Sistema de Gestión de SSO en la unidad minera?",
+ ["Solo el médico ocupacional","El proveedor de alimentos","El titular de actividad minera","Únicamente el trabajador"],2);
+M(5,"core","Normativa SSO",2,T,"El Reglamento Interno de SSO (RISSO) incluye, entre otros:",
+ ["El horario de refrigerio únicamente","Los precios del comedor","La lista de proveedores","Normas de seguridad y reglas de tránsito de la unidad minera"],3);
+VF(6,"core","Normativa SSO",2,T,"Evalúa si cada afirmación sobre el D.S. 024-2016-EM es VERDADERA o FALSA:",[
+ ["El titular de actividad minera puede delegar toda su responsabilidad en SSO a una empresa contratista y quedar exento.",false],
+ ["La Política de SSO debe ser comunicada a todos los trabajadores, incluidos contratistas.",true]]);
+M(7,"core","Normativa SSO",1,T,"Las reglas de tránsito de la unidad minera son:",
+ ["Solo para vehículos livianos","Solo para visitantes","Opcionales para conductores experimentados","De cumplimiento obligatorio para todo el personal, visitantes y contratistas"],3);
 
 /* ---------- OBLIGACIONES SUPERVISORES Y TRABAJADORES ---------- */
-{id:10,t:"Obligaciones del trabajador",tipo:"multiple",
- q:"Según el D.S. 024-2016-EM, es una obligación del trabajador:",
- o:["Ocultar los incidentes para no afectar estadísticas",
-    "Cumplir los estándares, PETS y normas de seguridad, y usar correctamente sus EPP",
-    "Trabajar sin ATS si la tarea es corta",
-    "Modificar los procedimientos a su criterio"],a:1},
-
-{id:11,t:"Obligaciones del trabajador",tipo:"multiple",
- q:"Es un derecho fundamental del trabajador en minería según el D.S. 024-2016-EM:",
- o:["Paralizar su labor ante un peligro inminente y reportarlo, sin represalias",
-    "Ignorar la inducción si ya tiene experiencia",
-    "Elegir qué normas cumplir según su criterio",
-    "Prestar su fotocheck a un compañero"],a:0},
-
-{id:12,t:"Obligaciones del supervisor",tipo:"multiple",
- q:"El supervisor de seguridad es responsable de:",
- o:["Delegar todas sus responsabilidades a los trabajadores nuevos",
-    "Asegurar que su personal cumpla los estándares y PETS, y controlar los riesgos de su área",
-    "Evitar reportar incidentes para no afectar las estadísticas del área",
-    "Solo controlar la asistencia del personal"],a:1},
-
-{id:13,t:"Obligaciones del supervisor",tipo:"multiple",
- q:"Antes de iniciar una tarea de alto riesgo, el supervisor debe:",
- o:["Esperar a que el trabajador lo solicite",
-    "Verificar que exista PETAR firmado, ATS elaborado y EPP adecuado antes de autorizar el inicio",
-    "Firmar el PETAR después de terminada la tarea",
-    "Solo verificar la asistencia"],a:1},
-
-{id:14,t:"Obligaciones del supervisor",tipo:"vf",
- q:"Evalúa si cada afirmación sobre las obligaciones del supervisor es VERDADERA o FALSA:",
- stmts:[
-   {s:"El supervisor puede permitir el inicio de un trabajo de alto riesgo sin PETAR si la tarea es urgente.",correcto:false},
-   {s:"El supervisor debe realizar inspecciones periódicas de su área e identificar condiciones subestándares.",correcto:true}
- ]},
-
-{id:15,t:"Obligaciones del trabajador",tipo:"vf",
- q:"Evalúa si cada afirmación sobre las obligaciones del trabajador es VERDADERA o FALSA:",
- stmts:[
-   {s:"El trabajador puede negarse a usar su EPP si considera que la tarea es rápida y sin riesgo.",correcto:false},
-   {s:"El trabajador tiene la obligación de reportar todo incidente o accidente, por leve que sea.",correcto:true}
- ]},
-
-{id:16,t:"Obligaciones – Relacionar",tipo:"relacionar",
- q:"Relaciona cada obligación con quien corresponde (Supervisor o Trabajador):",
- pares:[
-   {izq:"Elaborar el ATS antes de iniciar la tarea",der:"Trabajador"},
-   {izq:"Verificar que el PETAR esté firmado antes de autorizar el trabajo",der:"Supervisor"},
-   {izq:"Usar correctamente el EPP asignado",der:"Trabajador"},
-   {izq:"Realizar inspecciones de seguridad en su área",der:"Supervisor"}
- ]},
+M(10,"core","Obligaciones del trabajador",1,T,"Según el D.S. 024-2016-EM, es una obligación del trabajador:",
+ ["Ocultar los incidentes para no afectar estadísticas","Cumplir los estándares, PETS y normas de seguridad, y usar correctamente sus EPP","Trabajar sin ATS si la tarea es corta","Modificar los procedimientos a su criterio"],1);
+M(11,"core","Obligaciones del trabajador",1,T,"Es un derecho fundamental del trabajador en minería según el D.S. 024-2016-EM:",
+ ["Paralizar su labor ante un peligro inminente y reportarlo, sin represalias","Ignorar la inducción si ya tiene experiencia","Elegir qué normas cumplir según su criterio","Prestar su fotocheck a un compañero"],0);
+M(12,"core","Obligaciones del supervisor",2,T,"El supervisor de seguridad es responsable de:",
+ ["Delegar todas sus responsabilidades a los trabajadores nuevos","Asegurar que su personal cumpla los estándares y PETS, y controlar los riesgos de su área","Evitar reportar incidentes para no afectar las estadísticas del área","Solo controlar la asistencia del personal"],1);
+M(13,"core","Obligaciones del supervisor",2,T,"Antes de iniciar una tarea de alto riesgo, el supervisor debe:",
+ ["Esperar a que el trabajador lo solicite","Verificar que exista PETAR firmado, ATS elaborado y EPP adecuado antes de autorizar el inicio","Firmar el PETAR después de terminada la tarea","Solo verificar la asistencia"],1);
+VF(14,"core","Obligaciones del supervisor",2,T,"Evalúa si cada afirmación sobre las obligaciones del supervisor es VERDADERA o FALSA:",[
+ ["El supervisor puede permitir el inicio de un trabajo de alto riesgo sin PETAR si la tarea es urgente.",false],
+ ["El supervisor debe realizar inspecciones periódicas de su área e identificar condiciones subestándares.",true]]);
+VF(15,"core","Obligaciones del trabajador",1,T,"Evalúa si cada afirmación sobre las obligaciones del trabajador es VERDADERA o FALSA:",[
+ ["El trabajador puede negarse a usar su EPP si considera que la tarea es rápida y sin riesgo.",false],
+ ["El trabajador tiene la obligación de reportar todo incidente o accidente, por leve que sea.",true]]);
+R(16,"core","Obligaciones – Relacionar",1,T,"Relaciona cada obligación con quien corresponde (Supervisor o Trabajador):",[
+ ["Elaborar el ATS antes de iniciar la tarea","Trabajador"],["Verificar que el PETAR esté firmado antes de autorizar el trabajo","Supervisor"],
+ ["Usar correctamente el EPP asignado","Trabajador"],["Realizar inspecciones de seguridad en su área","Supervisor"]]);
 
 /* ---------- INDUCCIÓN Y CAPACITACIÓN ---------- */
-{id:20,t:"Inducción y capacitación",tipo:"multiple",
- q:"Según el Anexo 4, la inducción y orientación básica debe durar como mínimo:",
- o:["1 hora","8 horas","2 horas","30 minutos"],a:1},
-
-{id:21,t:"Inducción y capacitación",tipo:"multiple",
- q:"La inducción del Anexo 4 tiene una vigencia de:",
- o:["Indefinida en cualquier unidad minera","1 año para la misma unidad minera","1 mes","6 meses"],a:1},
-
-{id:22,t:"Inducción y capacitación",tipo:"multiple",
- q:"Después de la inducción básica, el trabajador debe recibir:",
- o:["Ninguna capacitación adicional","Solo un examen médico",
-    "Capacitación específica teórico-práctica en el lugar de trabajo","Solo una charla de 5 minutos"],a:2},
-
-{id:23,t:"Inducción y capacitación",tipo:"multiple",
- q:"El registro del Anexo 4 debe llevar el V°B° de:",
- o:["El almacenero","El conductor","El cocinero",
-    "El Gerente de SSO o Ingeniero de Seguridad"],a:3},
+M(20,"core","Inducción y capacitación",1,T,"Según el Anexo 4, la inducción y orientación básica debe durar como mínimo:",["1 hora","8 horas","2 horas","30 minutos"],1);
+M(21,"core","Inducción y capacitación",1,T,"La inducción del Anexo 4 tiene una vigencia de:",["Indefinida en cualquier unidad minera","1 año para la misma unidad minera","1 mes","6 meses"],1);
+M(22,"core","Inducción y capacitación",1,T,"Después de la inducción básica, el trabajador debe recibir:",
+ ["Ninguna capacitación adicional","Solo un examen médico","Capacitación específica teórico-práctica en el lugar de trabajo","Solo una charla de 5 minutos"],2);
+M(23,"core","Inducción y capacitación",2,T,"El registro del Anexo 4 debe llevar el V°B° de:",["El almacenero","El conductor","El cocinero","El Gerente de SSO o Ingeniero de Seguridad"],3);
 
 /* ---------- IPERC ---------- */
-{id:30,t:"IPERC",tipo:"multiple",
- q:"¿Qué es un peligro según el D.S. 024-2016-EM?",
- o:["Un equipo de protección","Un accidente que ya ocurrió",
-    "Una fuente, situación o acto con potencial de causar daño",
-    "La probabilidad de que ocurra un accidente"],a:2},
-
-{id:31,t:"IPERC",tipo:"multiple",
- q:"¿Qué es un riesgo?",
- o:["La combinación de la probabilidad de que ocurra un evento peligroso y la severidad de sus consecuencias",
-    "Un formato administrativo","Una herramienta manual","Un tipo de uniforme"],a:0},
-
-{id:32,t:"IPERC",tipo:"multiple",
- q:"¿Qué significan las siglas IPERC?",
- o:["Inspección Periódica de Equipos y Riesgos Comunes",
-    "Informe Preliminar de Emergencias y Riesgos Críticos",
-    "Identificación de Peligros, Evaluación de Riesgos y Controles",
-    "Índice de Personal Expuesto a Riesgos Constantes"],a:2},
-
-{id:33,t:"IPERC",tipo:"multiple",
- q:"Según la jerarquía de controles del D.S. 024-2016-EM, el orden correcto de prioridad es:",
- o:["Sustitución → EPP → Eliminación → Ingeniería",
-    "Eliminación → Sustitución → Ingeniería → Administrativo/Señalización → EPP",
-    "EPP → Señalización → Ingeniería → Sustitución → Eliminación",
-    "Solo capacitación y EPP"],a:1},
-
-{id:34,t:"IPERC",tipo:"multiple",
- q:"El IPERC continuo lo realiza el trabajador:",
- o:["Cada 5 años","Antes de iniciar y durante la tarea para identificar peligros y controlar riesgos",
-    "Solo el gerente de área","Al terminar el turno"],a:1},
-
-{id:35,t:"IPERC",tipo:"multiple",
- q:"En la matriz de evaluación, un riesgo ALTO requiere medida correctiva en:",
- o:["6 meses","1 mes","No requiere plazo","0 a 24 horas"],a:3},
-
-{id:36,t:"IPERC",tipo:"multiple",
- q:"En la matriz de evaluación, un riesgo MEDIO requiere medida correctiva en:",
- o:["1 año","24 horas exactas","0 a 72 horas","No requiere medida"],a:2},
-
-{id:37,t:"IPERC",tipo:"multiple",
- q:"Si un riesgo es ALTO (intolerable) y no puede controlarse de inmediato, se debe:",
- o:["Paralizar los trabajos en esa labor",
-    "Pedir al trabajador que lo asuma bajo su responsabilidad",
-    "Colocar solo cinta de señalización y continuar",
-    "Continuar con más cuidado"],a:0},
-
-{id:38,t:"IPERC",tipo:"vf",
- q:"Evalúa si cada afirmación sobre el IPERC continuo es VERDADERA o FALSA:",
- stmts:[
-   {s:"El IPERC continuo puede realizarse solo al finalizar la tarea, como registro.",correcto:false},
-   {s:"Si durante la tarea cambian las condiciones del entorno, el trabajador debe actualizar el IPERC continuo.",correcto:true}
- ]},
-
-{id:39,t:"IPERC – Relacionar",tipo:"relacionar",
- q:"Relaciona cada nivel de riesgo con su plazo de medida correctiva según el D.S. 024-2016-EM:",
- pares:[
-   {izq:"Riesgo BAJO",der:"1 mes"},
-   {izq:"Riesgo MEDIO",der:"0 a 72 horas"},
-   {izq:"Riesgo ALTO",der:"0 a 24 horas"},
-   {izq:"Riesgo CRÍTICO (intolerable)",der:"Paralización inmediata"}
- ]},
+M(30,"core","IPERC",1,T,"¿Qué es un peligro según el D.S. 024-2016-EM?",
+ ["Un equipo de protección","Un accidente que ya ocurrió","Una fuente, situación o acto con potencial de causar daño","La probabilidad de que ocurra un accidente"],2);
+M(31,"core","IPERC",1,T,"¿Qué es un riesgo?",
+ ["La combinación de la probabilidad de que ocurra un evento peligroso y la severidad de sus consecuencias","Un formato administrativo","Una herramienta manual","Un tipo de uniforme"],0);
+M(32,"core","IPERC",1,T,"¿Qué significan las siglas IPERC?",
+ ["Inspección Periódica de Equipos y Riesgos Comunes","Informe Preliminar de Emergencias y Riesgos Críticos","Identificación de Peligros, Evaluación de Riesgos y Controles","Índice de Personal Expuesto a Riesgos Constantes"],2);
+M(33,"core","IPERC",2,T,"Según la jerarquía de controles del D.S. 024-2016-EM, el orden correcto de prioridad es:",
+ ["Sustitución → EPP → Eliminación → Ingeniería","Eliminación → Sustitución → Ingeniería → Administrativo/Señalización → EPP","EPP → Señalización → Ingeniería → Sustitución → Eliminación","Solo capacitación y EPP"],1);
+M(34,"core","IPERC",1,T,"El IPERC continuo lo realiza el trabajador:",
+ ["Cada 5 años","Antes de iniciar y durante la tarea para identificar peligros y controlar riesgos","Solo el gerente de área","Al terminar el turno"],1);
+M(35,"core","IPERC",3,T,"En la matriz de evaluación, un riesgo ALTO requiere medida correctiva en:",["6 meses","1 mes","No requiere plazo","0 a 24 horas"],3);
+M(36,"core","IPERC",3,T,"En la matriz de evaluación, un riesgo MEDIO requiere medida correctiva en:",["1 año","24 horas exactas","0 a 72 horas","No requiere medida"],2);
+M(37,"core","IPERC",2,T,"Si un riesgo es ALTO (intolerable) y no puede controlarse de inmediato, se debe:",
+ ["Paralizar los trabajos en esa labor","Pedir al trabajador que lo asuma bajo su responsabilidad","Colocar solo cinta de señalización y continuar","Continuar con más cuidado"],0);
+VF(38,"core","IPERC",1,T,"Evalúa si cada afirmación sobre el IPERC continuo es VERDADERA o FALSA:",[
+ ["El IPERC continuo puede realizarse solo al finalizar la tarea, como registro.",false],
+ ["Si durante la tarea cambian las condiciones del entorno, el trabajador debe actualizar el IPERC continuo.",true]]);
+R(39,"core","IPERC – Relacionar",3,T,"Relaciona cada nivel de riesgo con su plazo de medida correctiva según el D.S. 024-2016-EM:",[
+ ["Riesgo BAJO","1 mes"],["Riesgo MEDIO","0 a 72 horas"],["Riesgo ALTO","0 a 24 horas"],["Riesgo CRÍTICO (intolerable)","Paralización inmediata"]]);
 
 /* ---------- ATS ---------- */
-{id:40,t:"ATS",tipo:"multiple",
- q:"El ATS (Análisis de Trabajo Seguro) sirve para:",
- o:["Reportar accidentes a la autoridad","Registrar la asistencia del personal","Calcular la planilla",
-    "Analizar los pasos de la tarea, sus peligros y las medidas preventivas antes de ejecutarla"],a:3},
-
-{id:41,t:"ATS",tipo:"multiple",
- q:"¿Quién elabora el ATS?",
- o:["Solo el ingeniero de seguridad","Solo el gerente de área",
-    "El trabajador o cuadrilla que ejecutará la tarea, con su supervisor",
-    "El médico ocupacional"],a:2},
-
-{id:42,t:"ATS",tipo:"multiple",
- q:"El ATS debe elaborarse:",
- o:["Una sola vez al año por área","Solo cuando hay un accidente",
-    "Antes de iniciar cada tarea, especialmente las de alto riesgo",
-    "Al finalizar el turno como resumen"],a:2},
-
-{id:43,t:"ATS",tipo:"multiple",
- q:"Si durante la ejecución de la tarea cambian las condiciones de trabajo, el ATS debe:",
- o:["Ignorarse porque ya fue aprobado","Archivarse sin modificar",
-    "Revisarse y actualizarse antes de continuar",
-    "Eliminarse y continuar sin ATS"],a:2},
-
-{id:44,t:"ATS",tipo:"vf",
- q:"Evalúa si cada afirmación sobre el ATS es VERDADERA o FALSA:",
- stmts:[
-   {s:"El ATS reemplaza al PETAR en trabajos de alto riesgo.",correcto:false},
-   {s:"El ATS identifica paso a paso los peligros de la tarea y las medidas de control para cada paso.",correcto:true}
- ]},
+M(40,"core","ATS",1,T,"El ATS (Análisis de Trabajo Seguro) sirve para:",
+ ["Reportar accidentes a la autoridad","Registrar la asistencia del personal","Calcular la planilla","Analizar los pasos de la tarea, sus peligros y las medidas preventivas antes de ejecutarla"],3);
+M(41,"core","ATS",1,T,"¿Quién elabora el ATS?",
+ ["Solo el ingeniero de seguridad","Solo el gerente de área","El trabajador o cuadrilla que ejecutará la tarea, con su supervisor","El médico ocupacional"],2);
+M(42,"core","ATS",1,T,"El ATS debe elaborarse:",
+ ["Una sola vez al año por área","Solo cuando hay un accidente","Antes de iniciar cada tarea, especialmente las de alto riesgo","Al finalizar el turno como resumen"],2);
+M(43,"core","ATS",1,T,"Si durante la ejecución de la tarea cambian las condiciones de trabajo, el ATS debe:",
+ ["Ignorarse porque ya fue aprobado","Archivarse sin modificar","Revisarse y actualizarse antes de continuar","Eliminarse y continuar sin ATS"],2);
+VF(44,"core","ATS",2,T,"Evalúa si cada afirmación sobre el ATS es VERDADERA o FALSA:",[
+ ["El ATS reemplaza al PETAR en trabajos de alto riesgo.",false],
+ ["El ATS identifica paso a paso los peligros de la tarea y las medidas de control para cada paso.",true]]);
 
 /* ---------- PETS ---------- */
-{id:50,t:"PETS",tipo:"multiple",
- q:"Un PETS (Procedimiento Escrito de Trabajo Seguro) es:",
- o:["Un Plan de Emergencia Total del Sitio",
-    "Un Programa de Estímulos para el Trabajador Seguro",
-    "Un documento que describe paso a paso cómo realizar una tarea de manera segura",
-    "Un Permiso Especial de Transporte Semanal"],a:2},
-
-{id:51,t:"PETS",tipo:"multiple",
- q:"El formato de PETS (Anexo 10) incluye como secciones obligatorias:",
- o:["Solo el nombre del trabajador","Solo el cronograma de vacaciones",
-    "Personal, EPP, equipos/herramientas/materiales, procedimiento paso a paso y restricciones",
-    "Solo el costo de la tarea"],a:2},
-
-{id:52,t:"PETS",tipo:"multiple",
- q:"¿Cuándo debe el trabajador seguir el PETS?",
- o:["Solo cuando el supervisor está presente","Solo en tareas nuevas",
-    "Siempre que realice la tarea descrita, sin excepción",
-    "Solo si lo recuerda"],a:2},
-
-{id:53,t:"PETS",tipo:"multiple",
- q:"Si un trabajador detecta que el PETS no refleja la realidad del trabajo actual, debe:",
- o:["Ignorarlo y trabajar a su manera",
-    "Reportarlo a su supervisor para que se actualice antes de continuar",
-    "Modificarlo él mismo sin avisar",
-    "Archivarlo y continuar sin procedimiento"],a:1},
-
-{id:54,t:"PETS",tipo:"vf",
- q:"Evalúa si cada afirmación sobre el PETS es VERDADERA o FALSA:",
- stmts:[
-   {s:"Un PETS puede ser elaborado por cualquier trabajador de manera individual sin revisión del área de SSO.",correcto:false},
-   {s:"El PETS debe ser revisado y actualizado cuando cambian los equipos, materiales o condiciones del trabajo.",correcto:true}
- ]},
-
-{id:55,t:"PETS – Relacionar",tipo:"relacionar",
- q:"Relaciona cada documento con su propósito principal:",
- pares:[
-   {izq:"PETS",der:"Describe el paso a paso seguro de una tarea"},
-   {izq:"ATS",der:"Analiza peligros de cada paso antes de iniciar"},
-   {izq:"PETAR",der:"Autoriza formalmente un trabajo de alto riesgo"},
-   {izq:"IPERC continuo",der:"Identifica peligros y controles en el momento de la tarea"}
- ]},
+M(50,"core","PETS",1,T,"Un PETS (Procedimiento Escrito de Trabajo Seguro) es:",
+ ["Un Plan de Emergencia Total del Sitio","Un Programa de Estímulos para el Trabajador Seguro","Un documento que describe paso a paso cómo realizar una tarea de manera segura","Un Permiso Especial de Transporte Semanal"],2);
+M(51,"core","PETS",3,T,"El formato de PETS (Anexo 10) incluye como secciones obligatorias:",
+ ["Solo el nombre del trabajador","Solo el cronograma de vacaciones","Personal, EPP, equipos/herramientas/materiales, procedimiento paso a paso y restricciones","Solo el costo de la tarea"],2);
+M(52,"core","PETS",1,T,"¿Cuándo debe el trabajador seguir el PETS?",
+ ["Solo cuando el supervisor está presente","Solo en tareas nuevas","Siempre que realice la tarea descrita, sin excepción","Solo si lo recuerda"],2);
+M(53,"core","PETS",1,T,"Si un trabajador detecta que el PETS no refleja la realidad del trabajo actual, debe:",
+ ["Ignorarlo y trabajar a su manera","Reportarlo a su supervisor para que se actualice antes de continuar","Modificarlo él mismo sin avisar","Archivarlo y continuar sin procedimiento"],1);
+VF(54,"core","PETS",2,T,"Evalúa si cada afirmación sobre el PETS es VERDADERA o FALSA:",[
+ ["Un PETS puede ser elaborado por cualquier trabajador de manera individual sin revisión del área de SSO.",false],
+ ["El PETS debe ser revisado y actualizado cuando cambian los equipos, materiales o condiciones del trabajo.",true]]);
+R(55,"core","PETS – Relacionar",2,T,"Relaciona cada documento con su propósito principal:",[
+ ["PETS","Describe el paso a paso seguro de una tarea"],["ATS","Analiza peligros de cada paso antes de iniciar"],
+ ["PETAR","Autoriza formalmente un trabajo de alto riesgo"],["IPERC continuo","Identifica peligros y controles en el momento de la tarea"]]);
 
 /* ---------- PETAR ---------- */
-{id:60,t:"PETAR",tipo:"multiple",
- q:"¿Qué significa PETAR?",
- o:["Programa Especial de Transporte y Almacenamiento de Residuos",
-    "Plan de Evacuación y Traslado de Accidentados en Riesgo",
-    "Permiso Escrito de Tránsito en Áreas Restringidas",
-    "Permiso Escrito para Trabajo de Alto Riesgo"],a:3},
+M(60,"core","PETAR",1,T,"¿Qué significa PETAR?",
+ ["Programa Especial de Transporte y Almacenamiento de Residuos","Plan de Evacuación y Traslado de Accidentados en Riesgo","Permiso Escrito de Tránsito en Áreas Restringidas","Permiso Escrito para Trabajo de Alto Riesgo"],3);
+M(61,"core","PETAR",2,T,"El PETAR debe ser autorizado por:",
+ ["Solo el ejecutor de la tarea","El supervisor del trabajo y el jefe del área donde se realiza","Cualquier compañero disponible","Nadie, es un trámite opcional"],1);
+M(62,"core","PETAR",1,T,"¿Para cuál de las siguientes tareas se requiere PETAR obligatoriamente?",
+ ["Redactar un informe en oficina","Limpiar un escritorio","Trabajo en altura a más de 1.8 m, en espacio confinado o en caliente","Registrar la asistencia"],2);
+M(63,"core","PETAR",2,T,"Si el PETAR vence durante la ejecución del trabajo, se debe:",
+ ["Continuar hasta terminar la tarea","Paralizar el trabajo, renovar el PETAR y solo entonces continuar","Pedir permiso verbal al supervisor y seguir","Ignorarlo si queda poco trabajo"],1);
+VF(64,"core","PETAR",2,T,"Evalúa si cada afirmación sobre el PETAR es VERDADERA o FALSA:",[
+ ["Un PETAR firmado ayer sigue siendo válido hoy para el mismo trabajo.",false],
+ ["El PETAR debe especificar las medidas de control, el EPP requerido y los responsables del trabajo.",true]]);
 
-{id:61,t:"PETAR",tipo:"multiple",
- q:"El PETAR debe ser autorizado por:",
- o:["Solo el ejecutor de la tarea",
-    "El supervisor del trabajo y el jefe del área donde se realiza",
-    "Cualquier compañero disponible",
-    "Nadie, es un trámite opcional"],a:1},
-
-{id:62,t:"PETAR",tipo:"multiple",
- q:"¿Para cuál de las siguientes tareas se requiere PETAR obligatoriamente?",
- o:["Redactar un informe en oficina",
-    "Limpiar un escritorio",
-    "Trabajo en altura a más de 1.8 m, en espacio confinado o en caliente",
-    "Registrar la asistencia"],a:2},
-
-{id:63,t:"PETAR",tipo:"multiple",
- q:"Si el PETAR vence durante la ejecución del trabajo, se debe:",
- o:["Continuar hasta terminar la tarea",
-    "Paralizar el trabajo, renovar el PETAR y solo entonces continuar",
-    "Pedir permiso verbal al supervisor y seguir",
-    "Ignorarlo si queda poco trabajo"],a:1},
-
-{id:64,t:"PETAR",tipo:"vf",
- q:"Evalúa si cada afirmación sobre el PETAR es VERDADERA o FALSA:",
- stmts:[
-   {s:"Un PETAR firmado ayer sigue siendo válido hoy para el mismo trabajo.",correcto:false},
-   {s:"El PETAR debe especificar las medidas de control, el EPP requerido y los responsables del trabajo.",correcto:true}
- ]},
-
-/* ---------- TRABAJOS DE ALTO RIESGO ---------- */
-{id:70,t:"Trabajos de alto riesgo",tipo:"multiple",
- q:"Para un trabajo en altura se debe contar obligatoriamente con:",
- o:["PETAR y arnés de cuerpo completo con línea de anclaje conectada a punto seguro",
-    "Solo cinta de señalización","Ninguna medida si dura poco","Solo un cinturón de cuero"],a:0},
-
-{id:71,t:"Trabajos de alto riesgo",tipo:"multiple",
- q:"El bloqueo y etiquetado (LOTO) se aplica para:",
- o:["Decorar el taller",
-    "Asegurar la energía cero de un equipo antes de repararlo o darle mantenimiento",
-    "Encender más rápido la maquinaria","Guardar herramientas"],a:1},
-
-{id:72,t:"Trabajos de alto riesgo",tipo:"multiple",
- q:"Antes de ingresar a un espacio confinado se debe:",
- o:["Encender fuego para iluminar",
-    "Contar con PETAR, medir la atmósfera (O₂, gases tóxicos) y tener vigía en el exterior",
-    "Ingresar solo y sin comunicación","Ingresar rápido sin equipos"],a:1},
-
-{id:73,t:"Trabajos de alto riesgo",tipo:"multiple",
- q:"En trabajos en caliente (soldadura, corte con llama) es obligatorio:",
- o:["Almacenar combustible junto a la zona de corte",
-    "Contar con PETAR, extintor cercano y vigía de fuego",
-    "Usar ropa sintética suelta","Trabajar sin extintor"],a:1},
-
-{id:74,t:"Trabajos de alto riesgo",tipo:"multiple",
- q:"Si detectas un peligro que no puedes controlar en tu tarea, debes:",
- o:["Continuar y avisar al terminar el turno","Taparlo con cinta y seguir",
-    "Esperar a que otro se accidente",
-    "Paralizar el trabajo y reportarlo de inmediato a tu supervisor"],a:3},
-
-{id:75,t:"Trabajos de alto riesgo",tipo:"multiple",
- q:"Durante un izaje de carga está prohibido:",
- o:["Permanecer o pasar debajo de la carga suspendida",
-    "Inspeccionar los accesorios de izaje antes del izaje",
-    "Usar señalero capacitado","Delimitar el área de trabajo"],a:0},
+/* ---------- TRABAJOS DE ALTO RIESGO (original) ---------- */
+M(70,"rc","Trabajos de alto riesgo",1,T,"Para un trabajo en altura se debe contar obligatoriamente con:",
+ ["PETAR y arnés de cuerpo completo con línea de anclaje conectada a punto seguro","Solo cinta de señalización","Ninguna medida si dura poco","Solo un cinturón de cuero"],0);
+M(71,"rc","Trabajos de alto riesgo",1,U(IND,SUB),"El bloqueo y etiquetado (LOTO) se aplica para:",
+ ["Decorar el taller","Asegurar la energía cero de un equipo antes de repararlo o darle mantenimiento","Encender más rápido la maquinaria","Guardar herramientas"],1);
+M(72,"rc","Trabajos de alto riesgo",2,T,"Antes de ingresar a un espacio confinado se debe:",
+ ["Encender fuego para iluminar","Contar con PETAR, medir la atmósfera (O₂, gases tóxicos) y tener vigía en el exterior","Ingresar solo y sin comunicación","Ingresar rápido sin equipos"],1);
+M(73,"rc","Trabajos de alto riesgo",1,T,"En trabajos en caliente (soldadura, corte con llama) es obligatorio:",
+ ["Almacenar combustible junto a la zona de corte","Contar con PETAR, extintor cercano y vigía de fuego","Usar ropa sintética suelta","Trabajar sin extintor"],1);
+M(74,"rc","Trabajos de alto riesgo",1,T,"Si detectas un peligro que no puedes controlar en tu tarea, debes:",
+ ["Continuar y avisar al terminar el turno","Taparlo con cinta y seguir","Esperar a que otro se accidente","Paralizar el trabajo y reportarlo de inmediato a tu supervisor"],3);
+M(75,"rc","Trabajos de alto riesgo",1,T,"Durante un izaje de carga está prohibido:",
+ ["Permanecer o pasar debajo de la carga suspendida","Inspeccionar los accesorios de izaje antes del izaje","Usar señalero capacitado","Delimitar el área de trabajo"],0);
 
 /* ---------- EPP ---------- */
-{id:80,t:"EPP",tipo:"multiple",
- q:"El equipo básico del trabajador minero incluye:",
- o:["Solo gorra","Solo guantes de tela",
-    "Casco con carrilera, lentes, protector auditivo, guantes, botas de seguridad y ropa reflectiva",
-    "Sandalias y polo"],a:2},
-
-{id:81,t:"EPP",tipo:"multiple",
- q:"El autorescatador proporciona:",
- o:["Comunicación por radio",
-    "Aire respirable ante una emergencia con humo o gases para escapar de la labor",
-    "Agua potable","Protección contra ruido"],a:1},
-
-{id:82,t:"EPP",tipo:"multiple",
- q:"Si tu EPP está deteriorado o defectuoso debes:",
- o:["Prestárselo a un compañero","Reportarlo y solicitar su reemplazo de inmediato",
-    "Seguir usándolo hasta que falle","Repararlo con cinta adhesiva"],a:1},
-
-{id:83,t:"EPP",tipo:"multiple",
- q:"El protector auditivo es obligatorio cuando el ruido supera:",
- o:["50 dB(A)","10 dB(A)","30 dB(A)","85 dB(A) en una jornada de 8 horas"],a:3},
-
-{id:84,t:"EPP",tipo:"multiple",
- q:"Quien debe proporcionar el EPP al trabajador es:",
- o:["El compañero de mayor edad",
-    "El empleador o titular, sin costo para el trabajador",
-    "El propio trabajador con su dinero","El vigilante de seguridad"],a:1},
+M(80,"core","EPP",1,T,"El equipo básico del trabajador minero incluye:",
+ ["Solo gorra","Solo guantes de tela","Casco con carrilera, lentes, protector auditivo, guantes, botas de seguridad y ropa reflectiva","Sandalias y polo"],2);
+M(81,"core","EPP",1,SUB,"El autorescatador proporciona:",
+ ["Comunicación por radio","Aire respirable ante una emergencia con humo o gases para escapar de la labor","Agua potable","Protección contra ruido"],1);
+M(82,"core","EPP",1,T,"Si tu EPP está deteriorado o defectuoso debes:",
+ ["Prestárselo a un compañero","Reportarlo y solicitar su reemplazo de inmediato","Seguir usándolo hasta que falle","Repararlo con cinta adhesiva"],1);
+M(83,"core","EPP",2,T,"El protector auditivo es obligatorio cuando el ruido supera:",["50 dB(A)","10 dB(A)","30 dB(A)","85 dB(A) en una jornada de 8 horas"],3);
+M(84,"core","EPP",1,T,"Quien debe proporcionar el EPP al trabajador es:",
+ ["El compañero de mayor edad","El empleador o titular, sin costo para el trabajador","El propio trabajador con su dinero","El vigilante de seguridad"],1);
 
 /* ---------- HIGIENE OCUPACIONAL ---------- */
-{id:90,t:"Higiene ocupacional",tipo:"multiple",
- q:"El nivel máximo de ruido permitido para una jornada de 8 horas según el D.S. 024-2016-EM es:",
- o:["85 dB(A)","100 dB(A)","150 dB(A)","120 dB(A)"],a:0},
-
-{id:91,t:"Higiene ocupacional",tipo:"multiple",
- q:"El contenido mínimo de oxígeno en el aire de una labor minera es:",
- o:["10 %","2 %","19.5 %","5 %"],a:2},
-
-{id:92,t:"Higiene ocupacional",tipo:"multiple",
- q:"La exposición prolongada al polvo de sílice cristalino puede causar:",
- o:["Conjuntivitis alérgica","Silicosis","Insolación","Fractura ósea"],a:1},
-
-{id:93,t:"Higiene ocupacional",tipo:"multiple",
- q:"El límite de exposición (TWA) del monóxido de carbono (CO) según el Anexo 15 es:",
- o:["0.25 ppm","250 ppm","2500 ppm","25 ppm"],a:3},
+M(90,"core","Higiene ocupacional",2,T,"El nivel máximo de ruido permitido para una jornada de 8 horas según el D.S. 024-2016-EM es:",["85 dB(A)","100 dB(A)","150 dB(A)","120 dB(A)"],0);
+M(91,"core","Higiene ocupacional",2,T,"El contenido mínimo de oxígeno en el aire de una labor minera es:",["10 %","2 %","19.5 %","5 %"],2);
+M(92,"core","Higiene ocupacional",1,U(SUB,IND),"La exposición prolongada al polvo de sílice cristalino puede causar:",["Conjuntivitis alérgica","Silicosis","Insolación","Fractura ósea"],1);
+M(93,"core","Higiene ocupacional",3,T,"El límite de exposición (TWA) del monóxido de carbono (CO) según el Anexo 15 es:",["0.25 ppm","250 ppm","2500 ppm","25 ppm"],3);
 
 /* ---------- CÓDIGO DE COLORES ---------- */
-{id:100,t:"Código de colores",tipo:"multiple",
- q:"En seguridad, el color rojo indica:",
- o:["Información de salida","Advertencia","Obligación","Prohibición y equipos contra incendio"],a:3},
-
-{id:101,t:"Código de colores",tipo:"multiple",
- q:"En seguridad, el color azul indica:",
- o:["Obligación o instrucción (uso obligatorio de EPP)","Salida de emergencia","Prohibición","Peligro eléctrico"],a:0},
-
-{id:102,t:"Código de colores",tipo:"multiple",
- q:"En seguridad, el color amarillo indica:",
- o:["Obligación","Advertencia o zonas de peligro","Prohibición","Condición segura"],a:1},
-
-{id:103,t:"Código de colores",tipo:"relacionar",
- q:"Relaciona cada color de seguridad con su significado según la NTP 399.010-1:",
- pares:[
-   {izq:"🔴 Rojo",der:"Prohibición / Equipos contra incendio"},
-   {izq:"🔵 Azul",der:"Obligación / Instrucción"},
-   {izq:"🟡 Amarillo",der:"Advertencia / Peligro"},
-   {izq:"🟢 Verde",der:"Condición segura / Emergencia"}
- ]},
+M(100,"core","Código de colores",1,T,"En seguridad, el color rojo indica:",["Información de salida","Advertencia","Obligación","Prohibición y equipos contra incendio"],3);
+M(101,"core","Código de colores",1,T,"En seguridad, el color azul indica:",["Obligación o instrucción (uso obligatorio de EPP)","Salida de emergencia","Prohibición","Peligro eléctrico"],0);
+M(102,"core","Código de colores",1,T,"En seguridad, el color amarillo indica:",["Obligación","Advertencia o zonas de peligro","Prohibición","Condición segura"],1);
+R(103,"core","Código de colores",1,T,"Relaciona cada color de seguridad con su significado según la NTP 399.010-1:",[
+ ["🔴 Rojo","Prohibición / Equipos contra incendio"],["🔵 Azul","Obligación / Instrucción"],
+ ["🟡 Amarillo","Advertencia / Peligro"],["🟢 Verde","Condición segura / Emergencia"]]);
 
 /* ---------- PRIMEROS AUXILIOS ---------- */
-{id:110,t:"Primeros auxilios",tipo:"multiple",
- q:"En la RCP en adultos, la relación correcta es de:",
- o:["5 compresiones y 30 ventilaciones","10 compresiones y 10 ventilaciones",
-    "30 compresiones y 2 ventilaciones","2 compresiones y 30 ventilaciones"],a:2},
+M(110,"core","Primeros auxilios",2,T,"En la RCP en adultos, la relación correcta es de:",
+ ["5 compresiones y 30 ventilaciones","10 compresiones y 10 ventilaciones","30 compresiones y 2 ventilaciones","2 compresiones y 30 ventilaciones"],2);
+M(111,"core","Primeros auxilios",1,T,"Lo primero que se debe hacer ante un accidentado es:",
+ ["Verificar que la escena sea segura antes de auxiliar","Darle agua","Tomarle fotos","Moverlo de inmediato sin evaluar"],0);
+M(112,"core","Primeros auxilios",1,T,"Ante salpicadura de sustancia química en los ojos se debe:",
+ ["Lavarlos con abundante agua en el lavaojos durante al menos 15 minutos","Frotarlos con la mano","Aplicar pasta dental","Cerrar los ojos y esperar"],0);
 
-{id:111,t:"Primeros auxilios",tipo:"multiple",
- q:"Lo primero que se debe hacer ante un accidentado es:",
- o:["Verificar que la escena sea segura antes de auxiliar","Darle agua",
-    "Tomarle fotos","Moverlo de inmediato sin evaluar"],a:0},
-
-{id:112,t:"Primeros auxilios",tipo:"multiple",
- q:"Ante salpicadura de sustancia química en los ojos se debe:",
- o:["Lavarlos con abundante agua en el lavajos durante al menos 15 minutos",
-    "Frotarlos con la mano","Aplicar pasta dental","Cerrar los ojos y esperar"],a:0},
-
-/* ---------- PLAN DE EMERGENCIAS ---------- */
-{id:120,t:"Plan de emergencias",tipo:"multiple",
- q:"Las estaciones de refugio minero se ubican a una distancia no mayor de:",
- o:["10 km","2 km","500 m de los frentes de trabajo","5 km"],a:2},
-
-{id:121,t:"Plan de emergencias",tipo:"multiple",
- q:"Un refugio minero debe tener reserva de alimentos y agua para:",
- o:["1 comida","No requiere reservas","4 horas","Un mínimo de 3 días según su aforo"],a:3},
-
-{id:122,t:"Plan de emergencias",tipo:"multiple",
- q:"Ante la alarma de emergencia, el trabajador debe:",
- o:["Mantener la calma, seguir las rutas señalizadas y dirigirse al punto de reunión o refugio",
-    "Correr en cualquier dirección","Volver por sus pertenencias","Ignorar la alarma"],a:0},
+/* ---------- PLAN DE EMERGENCIAS (original) ---------- */
+M(120,"fuego","Plan de emergencias",2,SUB,"Las estaciones de refugio minero se ubican a una distancia no mayor de:",["10 km","2 km","500 m de los frentes de trabajo","5 km"],2);
+M(121,"fuego","Plan de emergencias",2,SUB,"Un refugio minero debe tener reserva de alimentos y agua para:",["1 comida","No requiere reservas","4 horas","Un mínimo de 3 días según su aforo"],3);
+M(122,"fuego","Plan de emergencias",1,T,"Ante la alarma de emergencia, el trabajador debe:",
+ ["Mantener la calma, seguir las rutas señalizadas y dirigirse al punto de reunión o refugio","Correr en cualquier dirección","Volver por sus pertenencias","Ignorar la alarma"],0);
 
 /* ---------- NOTIFICACIÓN ---------- */
-{id:130,t:"Notificación y estadísticas",tipo:"multiple",
- q:"El accidente mortal y el incidente peligroso se notifican a la autoridad en un plazo de:",
- o:["24 horas","30 días","1 año","6 meses"],a:0},
+M(130,"core","Notificación y estadísticas",2,T,"El accidente mortal y el incidente peligroso se notifican a la autoridad en un plazo de:",["24 horas","30 días","1 año","6 meses"],0);
+M(131,"core","Notificación y estadísticas",1,T,"Los accidentes de trabajo se clasifican en:",["Solo mortal","Ninguna clasificación","Leve, incapacitante y mortal","Solo leve"],2);
+M(132,"core","Notificación y estadísticas",3,T,"En la investigación de un accidente, las causas se analizan como:",
+ ["Causas inmediatas (actos y condiciones subestándares), causas básicas (factores personales y de trabajo) y falta de gestión","Solo el clima","Solo mala suerte","Solo el error del accidentado"],0);
 
-{id:131,t:"Notificación y estadísticas",tipo:"multiple",
- q:"Los accidentes de trabajo se clasifican en:",
- o:["Solo mortal","Ninguna clasificación","Leve, incapacitante y mortal","Solo leve"],a:2},
+/* =========================================================
+   NUEVAS PREGUNTAS (basadas en la PPT de inducción 2026)
+========================================================= */
+/* ---------- DERECHOS, OBLIGACIONES Y CONCEPTOS ---------- */
+M(200,"core","Derechos del trabajador",1,T,"Según el Art. 40, si detectas un peligro de alto riesgo tienes derecho a:",
+ ["Retirarte del área dando aviso inmediato a tus superiores","Seguir trabajando y avisar al final del turno","Retirarte sin avisar a nadie","Pedir un pago adicional por el riesgo"]);
+M(201,"core","Derecho a decir NO",1,T,"El «Derecho a decir NO» se aplica, por ejemplo, cuando:",
+ ["No estás entrenado, capacitado o autorizado para ejecutar el trabajo","El trabajo te parece aburrido","Quieres terminar más temprano","No te agrada tu compañero"]);
+VF(202,"core","Derecho a decir NO",1,T,QVF,[
+ ["El trabajador puede ser sancionado por negarse a realizar un trabajo de alto riesgo sin los controles necesarios.",false],
+ ["Al decir NO, el trabajador debe informar a su supervisor.",true]]);
+M(203,"core","Obligaciones del trabajador",1,T,"Para verificar que nadie trabaje bajo efectos de alcohol o drogas se aplican:",
+ ["Pruebas de alcoholemia y examen toxicológico","Encuestas de satisfacción","Charlas de 5 minutos","Controles de asistencia"]);
+M(204,"core","Obligaciones del trabajador",2,T,"Según el Art. 44, el trabajador NO debe operar máquinas, válvulas o conductores eléctricos sin:",
+ ["Capacitación y autorización","La compañía de un amigo","Guantes de tela","Permiso verbal de cualquier compañero"]);
+M(205,"core","Obligaciones del supervisor",2,T,"Según el Art. 38, el supervisor debe verificar que las máquinas tengan:",
+ ["Sus guardas de protección colocadas","Pintura nueva","Radio de comunicación","Calcomanías del área"]);
+M(206,"core","Obligaciones del supervisor",2,SUB,"Antes de liberar un tajeo, el detector marca 18 % de O₂. ¿Qué corresponde?",
+ ["Paralizar, ventilar y autorizar el ingreso solo cuando el O₂ supere 19.5 %","Ingresar rápido con el autorrescatador puesto","Continuar porque 18 % es suficiente","Pedir a un trabajador que entre a verificar sin detector"]);
+M(207,"core","Derechos del accidentado",2,T,"El trabajador accidentado tiene derecho a rehabilitación y prótesis, que:",
+ ["Son a cargo del titular minero y no se sustituyen por dinero","Las paga el trabajador","Se cambian por una bonificación","Solo se dan si el accidente fue mortal"]);
+M(208,"core","Comité de SSO",3,T,"Según el Art. 43, los representantes de los trabajadores ante el Comité de SSO tienen derecho a:",
+ ["Participar en inspecciones, auditorías y fiscalizaciones","Aprobar el presupuesto de la empresa","Contratar personal","Sancionar a los supervisores"]);
+M(209,"core","Clases de accidente",1,T,"Un accidente LEVE es aquel en el que el trabajador:",
+ ["Retorna a sus labores como máximo al día siguiente","Fallece","Tiene descanso médico de más de un día","No sufre ninguna lesión"]);
+M(210,"core","Clases de accidente",2,T,"Un accidente INCAPACITANTE es aquel cuya lesión:",
+ ["Genera descanso mayor a un día, ausencia justificada y tratamiento","Permite volver a trabajar el mismo día","Produce la muerte","No requiere atención médica"]);
+M(211,"core","Incidente peligroso",1,T,"Un volquete pierde frenos en la rampa y se detiene contra el hastial, sin heridos. Esto es un:",
+ ["Incidente peligroso","Accidente leve","Accidente mortal","Condición segura"]);
+R(212,"core","Actos y condiciones – Relacionar",1,U(SUB,IND,["transporte"]),"Relaciona cada ejemplo con su clasificación:",[
+ ["Cargar explosivos sin respetar el PETS","Acto subestándar"],["Malla de sostenimiento deformada","Condición subestándar"],
+ ["Volquete sin frenos que se detiene sin heridos","Incidente peligroso"],["Trabajador con fractura por caída de roca","Accidente de trabajo"]]);
+R(213,"core","Actos y condiciones – Relacionar",1,SERV,"Relaciona cada ejemplo con su clasificación:",[
+ ["Correr en la cocina con un cuchillo en la mano","Acto subestándar"],["Piso mojado sin señalizar","Condición subestándar"],
+ ["Fuga de gas controlada sin heridos","Incidente peligroso"],["Quemadura en la mano con aceite caliente","Accidente de trabajo"]]);
+M(214,"core","Pirámide de Bird",1,T,"La pirámide de Bird nos enseña que:",
+ ["Antes de un accidente grave ocurren muchos incidentes; reportarlos y corregirlos lo previene","Los accidentes son cuestión de suerte","Solo importan los accidentes mortales","Reportar incidentes no sirve"]);
+M(215,"core","Pirámide de Bird",2,T,"Según la pirámide de Bird, por cada lesión grave o fatal ocurren aproximadamente:",
+ ["600 incidentes sin lesión ni daño","2 incidentes","Ningún incidente","10 accidentes mortales"]);
+M(216,"core","RACS",1,T,"Para reportar un acto o condición subestándar se usa el formato:",["RACS","PETAR","Anexo 4","Planilla"]);
+M(219,"core","Tipos de peligro",2,T,"El ruido, la vibración y la iluminación deficiente son peligros de tipo:",["Físico","Químico","Biológico","Psicosocial"]);
+R(220,"core","Tipos de peligro",2,T,"Relaciona cada peligro con su tipo:",[
+ ["Gases, polvo y humos","Químico"],["Virus y bacterias","Biológico"],["Turnos largos y presión de trabajo","Psicosocial"],["Pisos irregulares, lodo y pendientes","Locativo"]]);
+M(221,"core","IPERC",2,T,"El IPERC de línea base lo realiza:",
+ ["El equipo multidisciplinario, de forma periódica, para las actividades del área","Cada trabajador solo al inicio de su tarea","Solo el médico ocupacional","Los visitantes"]);
+M(222,"core","IPERC",2,T,"El IPERC continuo, para dar inicio a la actividad, debe tener el visto bueno de:",
+ ["El supervisor responsable de la actividad","El cocinero","El vigilante","Nadie"]);
+M(223,"core","Fatiga",1,T,"Un signo de fatiga en el trabajador es:",
+ ["Movimientos torpes e inseguros y baja del ritmo de trabajo","Mayor fuerza","Mejor concentración","Ninguno"]);
+M(224,"core","Jerarquía de controles",2,T,"En la jerarquía de controles, instalar una guarda fija en una faja es un control de:",["Ingeniería","EPP","Administrativo","Eliminación"]);
+M(225,"core","Jerarquía de controles",1,T,"En la jerarquía de controles, la ÚLTIMA barrera de protección es:",["El EPP","La eliminación","La sustitución","Los controles de ingeniería"]);
+VF(226,"core","Jerarquía de controles",3,T,QVF,[
+ ["La señalización, los PETS y la capacitación son controles administrativos.",true],
+ ["Reemplazar un solvente tóxico por uno menos tóxico es un control de ingeniería.",false]]);
+M(227,"core","EPP",1,U(SUB,["planta","construccion"]),"Un respirador con filtro para polvo:",
+ ["NO protege contra los gases de voladura","Protege contra cualquier gas","Sirve como autorrescatador","Reemplaza al casco"]);
+M(228,"core","Normativa SSO",1,T,"La Ley N.° 29783 es la:",["Ley de Seguridad y Salud en el Trabajo","Ley General de Minería","Ley del Medio Ambiente","Ley de Tránsito"]);
+M(234,"core","Política de SSO",2,T,"La Política de SSO se define como:",
+ ["Las intenciones y direcciones de la organización, expresadas formalmente por la alta dirección","Un reglamento de vestimenta","El horario de trabajo","Un formato de asistencia"]);
+M(245,"core","Primeros auxilios",1,T,"Ante una hemorragia externa, lo primero que se aplica es:",
+ ["Presión directa sobre la herida con gasa o paño limpio","Alcohol directamente en la herida","Agua caliente","Nada, esperar al médico"]);
 
-{id:132,t:"Notificación y estadísticas",tipo:"multiple",
- q:"En la investigación de un accidente, las causas se analizan como:",
- o:["Causas inmediatas (actos y condiciones subestándares), causas básicas (factores personales y de trabajo) y falta de gestión",
-    "Solo el clima","Solo mala suerte","Solo el error del accidentado"],a:0}
-];
+/* ---------- RIESGOS CRÍTICOS (12) ---------- */
+M(300,"rc","RC 01 · Trabajos en altura",1,T,"Se considera trabajo en altura toda tarea realizada a partir de:",["1.80 m sobre el nivel del piso","0.50 m","5 m","10 m"]);
+M(301,"rc","RC 01 · Trabajos en altura",1,T,"En un trabajo en altura, al desplazarte debes estar amarrado:",
+ ["Al 100 %, usando doble línea de anclaje","Solo al subir","Solo si hay viento","No es necesario al desplazarse"]);
+M(302,"rc","RC 01 · Trabajos en altura",2,T,"La línea de anclaje del arnés debe conectarse a:",
+ ["Un punto de anclaje certificado","Una tubería de agua","Cualquier baranda","Un cable eléctrico"]);
+VF(303,"rc","RC 01 · Trabajos en altura",3,T,QVF,[
+ ["El examen médico de suficiencia para trabajos en altura es requisito antes de realizarlos.",true],
+ ["El plan de rescate se elabora recién cuando un trabajador queda suspendido.",false]]);
+M(304,"rc","RC 02 · Equipos móviles",1,U(SUB,IND,["transporte"]),"Si como peatón te encuentras con un scoop o volquete en la rampa, debes:",
+ ["Ubicarte en un refugio y hacer contacto visual / señal con tu lámpara","Correr delante del equipo","Pasar por el costado del equipo en movimiento","Quedarte en medio de la vía"]);
+VF(305,"rc","RC 02 · Equipos móviles",1,U(SUB,["transporte","almacen"]),QVF,[
+ ["Está permitido llevar personas en la tolva o el cucharón si el trayecto es corto.",false],
+ ["El check-list pre-uso incluye frenos, luces, alarma de retroceso y extintor.",true]]);
+M(306,"rc","RC 02 · Equipos móviles",2,T,"En la unidad minera solo pueden operar equipos y vehículos:",
+ ["Operadores con licencia interna vigente","Cualquiera con licencia de su ciudad","El que llegue primero","Practicantes sin supervisión"]);
+M(307,"rc","RC 03 · Espacios confinados",1,T,"¿Cuál de los siguientes es un espacio confinado?",["Un tanque, tolva, chute o echadero","Un comedor ventilado","Una oficina","Un patio abierto"]);
+M(308,"rc","RC 03 · Espacios confinados",2,T,"Para ingresar a un espacio confinado, el oxígeno debe estar entre:",["19.5 % y 22.5 %","10 % y 15 %","25 % y 30 %","5 % y 10 %"]);
+M(309,"rc","RC 03 · Espacios confinados",1,U(SUB,["planta"]),"Un echadero de mineral está atorado. ¿Qué es lo correcto?",
+ ["Nunca ingresar; se destraba desde fuera siguiendo el procedimiento","Ingresar para destrabarlo","Ingresar con un compañero sin permiso","Que un ayudante entre rápido"]);
+M(310,"rc","RC 04 · Cargas suspendidas",1,T,"Una carga suspendida se guía con:",["Vientos (sogas), nunca con las manos","Las manos","Los pies","Una barretilla bajo la carga"]);
+M(311,"rc","RC 04 · Cargas suspendidas",2,U(IND,SUB),"Los ganchos de izaje deben:",
+ ["Tener pestillo de seguridad y estar inspeccionados (cinta de color)","Ser hechizos","Usarse sin inspección","Superar la capacidad indicada"]);
+M(312,"rc","RC 05 · Caída de rocas",1,U(SUB),"Después de una voladura, antes de trabajar en el frente se debe:",
+ ["Ventilar, desatar las rocas sueltas e inspeccionar techo y hastiales","Ingresar rápido a recoger herramientas","Esperar 1 minuto y entrar","Perforar inmediatamente"]);
+M(313,"rc","RC 05 · Caída de rocas",2,SUB,"El desatado de rocas se realiza:",
+ ["Desde zona segura, con barretilla de longitud adecuada","Debajo de la roca suelta","Con las manos","Solo una vez al mes"]);
+VF(314,"rc","RC 05 · Caída de rocas",1,SUB,QVF,[
+ ["Se puede pasar bajo techo sin desatar si es por pocos segundos.",false],
+ ["Fisuras, malla deformada o pernos sueltos se deben reportar.",true]]);
+M(315,"rc","RC 06 · Gaseamiento",1,SUB,"Si tu compañero se desvanece en una labor sin ventilación, debes:",
+ ["No ingresar sin equipo autónomo; dar la alarma y pedir rescate","Entrar de inmediato a sacarlo","Entrar con un trapo en la nariz","Esperar a que despierte"]);
+M(316,"rc","RC 06 · Gaseamiento",1,SUB,"Una labor abandonada con letrero de «Prohibido el ingreso» significa:",
+ ["No ingresar: puede haber gases o falta de oxígeno","Que se puede entrar con linterna","Que es zona de descanso","Que solo los supervisores pueden entrar sin medir gases"]);
+R(317,"rc","RC 06 · Gaseamiento",3,SUB,"Relaciona cada agente con su límite según la inducción (D.S. 024-2016-EM):",[
+ ["Oxígeno (O₂)","Mínimo 19.5 %"],["Monóxido de carbono (CO)","25 ppm"],["Dióxido de nitrógeno (NO₂)","3 ppm"],["Ruido (8 horas)","85 dB(A)"]]);
+M(318,"rc","RC 07 · Bloqueo de energías",1,U(IND,SUB),"La regla del bloqueo (LOTO) es:",
+ ["Un trabajador, un candado, una llave: solo quien lo colocó lo retira","Un candado para toda la guardia","Cualquiera puede retirar el candado","El supervisor retira todos los candados"]);
+M(319,"rc","RC 07 · Bloqueo de energías",2,U(IND,SUB),"Después de bloquear un equipo y antes de intervenirlo debes:",
+ ["Disipar la energía residual y verificar energía cero","Encenderlo para probar","Retirar tu candado","Llamar a otro trabajador para que lo arranque"]);
+R(320,"rc","RC 07 · Bloqueo de energías",2,IND,"Relaciona cada fuente con su tipo de energía:",[
+ ["Tablero eléctrico","Energía eléctrica"],["Cilindro hidráulico de un equipo","Energía hidráulica"],
+ ["Compresora y líneas de aire","Energía neumática"],["Tolva llena de mineral o carga elevada","Energía por gravedad"]]);
+M(321,"rc","RC 08 · Trabajo en caliente",1,T,"En un trabajo en caliente, los materiales inflamables deben retirarse o cubrirse en un radio de:",["11 m","1 m","3 m","50 cm"]);
+M(322,"rc","RC 08 · Trabajo en caliente",2,T,"El vigía contra incendio en un trabajo en caliente debe permanecer con su extintor:",
+ ["Durante el trabajo y 30 minutos después","Solo al inicio","Solo 5 minutos","No es necesario"]);
+M(323,"rc","RC 09 · Guardas de protección",1,U(IND,SUB),"Si una faja o polea no tiene su guarda:",
+ ["No operarla: bloquear el equipo y reportarlo","Operarla con cuidado","Retirar el mineral con la mano","Usar guantes más gruesos"]);
+VF(324,"rc","RC 09 · Guardas de protección",1,U(IND,SUB,["cocina"]),QVF,[
+ ["Se puede retirar una guarda con el equipo en movimiento para limpiarlo.",false],
+ ["Cerca de partes móviles no se debe usar ropa suelta, cabello suelto ni anillos.",true]]);
+M(325,"rc","RC 10 · Explosivos",1,SUB,"Si encuentras un tiro cortado en el frente debes:",
+ ["No perforar ahí y reportarlo de inmediato al supervisor","Perforar al lado","Retirarlo con la mano","Ignorarlo"]);
+M(326,"rc","RC 10 · Explosivos",2,SUB,"Los explosivos y los accesorios de voladura se transportan:",
+ ["Por separado, en envases autorizados","Juntos en la mochila","En el bolsillo","En la cabina con pasajeros"]);
+M(327,"rc","RC 10 · Explosivos",2,U(SUB,["almacen"]),"Para manipular explosivos se requiere:",["Licencia SUCAMEC vigente","Solo experiencia","Licencia de conducir","Ningún requisito"]);
+VF(328,"rc","RC 10 · Explosivos",3,SUB,QVF,[
+ ["Antes del disparo se realiza conteo de personal, se colocan vigías y se cierran accesos.",true],
+ ["Los explosivos pueden guardarse en cualquier labor si es solo por un turno.",false]]);
+M(329,"core","Control de sustancias peligrosas",1,T,"Antes de usar un producto químico debes leer:",["Su Hoja de Datos de Seguridad (HDS / MSDS)","La factura de compra","El periódico mural","Nada, basta con olerlo"]);
+VF(330,"core","Control de sustancias peligrosas",1,T,QVF,[
+ ["Está permitido guardar químicos en envases de alimentos o bebidas.",false],
+ ["Todo envase con productos químicos debe estar rotulado.",true]]);
+M(331,"core","Control de sustancias peligrosas",2,T,"En el rombo NFPA 704, el color ROJO indica:",["Inflamabilidad","Riesgo para la salud","Reactividad","Riesgo especial"]);
+R(332,"core","Control de sustancias peligrosas",3,T,"Relaciona cada color del rombo NFPA 704 con su significado:",[
+ ["Azul","Riesgo para la salud"],["Rojo","Inflamabilidad"],["Amarillo","Reactividad"],["Blanco","Riesgos especiales"]]);
+M(333,"rc","RC 12 · Herramientas",1,T,"Antes de usar una herramienta debes verificar:",
+ ["Que esté en buen estado y tenga la cinta de color del trimestre","Su precio","Que sea nueva","Nada"]);
+M(334,"rc","RC 12 · Herramientas",1,T,"Una herramienta hechiza o defectuosa se debe:",
+ ["Retirar de uso y rotular «NO USAR»","Usar con cuidado","Prestar a otro compañero","Reparar con alambre"]);
+M(335,"rc","RC 12 · Herramientas",2,U(IND,SUB),"¿Por qué está prohibido retirar la guarda de una amoladora?",
+ ["Porque el disco puede fracturarse y proyectar fragmentos al rostro","Porque se ensucia","Porque pierde garantía","No está prohibido"]);
+R(336,"rc","Riesgo crítico → Control",2,T,"Relaciona cada riesgo crítico con su control crítico:",[
+ ["Trabajos en altura","Arnés anclado al 100 %"],["Bloqueo de energías","Candado y tarjeta personal"],
+ ["Trabajo en caliente","Vigía con extintor"],["Cargas suspendidas","Nadie bajo la carga"]]);
+R(337,"rc","Riesgo crítico → Control",2,SUB,"Relaciona cada riesgo crítico con su control:",[
+ ["Caída de rocas","Desatado y sostenimiento"],["Gaseamiento","Medición de gases y ventilación"],
+ ["Explosivos","Licencia SUCAMEC y reporte de tiros cortados"],["Equipos móviles","Refugios y contacto visual"]]);
+R(338,"rc","Peligro → Riesgo",1,SUB,"Relaciona cada PELIGRO con su RIESGO:",[
+ ["Roca suelta en el techo","Aplastamiento por caída de roca"],["Scoop en movimiento","Atropello"],
+ ["Ruido de perforadora","Pérdida auditiva (hipoacusia)"],["Polvo de sílice","Silicosis"]]);
+R(339,"rc","Peligro → Riesgo",1,IND,"Relaciona cada PELIGRO con su RIESGO:",[
+ ["Faja en movimiento sin guarda","Atrapamiento o amputación"],["Tablero eléctrico energizado","Electrocución"],
+ ["Cal o reactivos químicos","Quemadura química"],["Piso con derrames de pulpa","Caída al mismo nivel"]]);
+R(340,"rc","Peligro → Riesgo",1,["cocina","campamento"],"Relaciona cada PELIGRO con su RIESGO:",[
+ ["Aceite caliente","Quemadura"],["Cuchillo sin funda","Corte"],["Piso mojado","Caída al mismo nivel"],["Fuga de gas GLP","Incendio o explosión"]]);
+R(341,"rc","Peligro → Riesgo",1,["transporte"],"Relaciona cada PELIGRO con su RIESGO:",[
+ ["Conducir con sueño","Choque o despiste por fatiga"],["Vía con hielo o barro","Deslizamiento y volcadura"],
+ ["Punto ciego de un volquete","Atropello"],["Exceso de velocidad","Pérdida de control del vehículo"]]);
+R(342,"rc","Peligro → Riesgo",1,["construccion","almacen"],"Relaciona cada PELIGRO con su RIESGO:",[
+ ["Andamio sin barandas","Caída a distinto nivel"],["Levantar sacos de 50 kg con la espalda doblada","Lumbalgia (sobreesfuerzo)"],
+ ["Excavación sin entibado","Sepultamiento"],["Carga mal apilada","Aplastamiento por caída de objetos"]]);
+R(343,"rc","Peligro → Riesgo",1,["administracion","campamento"],"Relaciona cada PELIGRO con su RIESGO:",[
+ ["Cables sueltos en el piso","Caída al mismo nivel"],["Silla y pantalla mal ubicadas","Trastornos musculoesqueléticos"],
+ ["Altura geográfica de la unidad","Mal de altura (soroche)"],["Tomacorriente sobrecargado","Incendio o choque eléctrico"]]);
+VF(345,"rc","Riesgos críticos",2,T,QVF,[
+ ["Los riesgos críticos son aquellos que pueden causar lesiones graves o la muerte.",true],
+ ["Si falta un control crítico, se puede continuar si el trabajo es corto.",false]]);
+M(346,"rc","Riesgos críticos",3,T,"Un control crítico es:",
+ ["Una barrera cuya ausencia o falla aumenta significativamente la probabilidad de un evento grave o fatal","Un formato administrativo opcional","Una recomendación sin importancia","Un tipo de EPP decorativo"]);
+R(347,"rc","Peligro → Riesgo",2,["planta","mant_mecanico","mant_electrico","sso"],"Relaciona cada PELIGRO con su RIESGO:",[
+ ["Solución cianurada con pH bajo","Intoxicación por gas cianhídrico (HCN)"],["Molino en operación","Ruido sobre 85 dB (hipoacusia)"],
+ ["Arco eléctrico en un tablero","Quemaduras graves"],["Energía hidráulica residual","Atrapamiento por movimiento inesperado"]]);
+
+/* ---------- REGLAS DE ORO / RECOMENDACIONES ---------- */
+M(350,"rc","Reglas de oro",1,T,"«Fuera de la línea de fuego» significa:",
+ ["No ubicarte donde algo te pueda golpear, atrapar o caer encima","Alejarte de las cocinas","No fumar","Usar ropa roja"]);
+VF(351,"rc","Reglas de oro",1,T,QVF,[
+ ["Si no entiendes una orden, debes pedir que te la repitan.",true],
+ ["Puedes hacer cualquier trabajo aunque no estés capacitado, si el supervisor no está presente.",false]]);
+R(352,"rc","Reglas de oro",1,T,"Relaciona cada regla de oro con lo que significa:",[
+ ["Cero alcohol y drogas","Nunca trabajar bajo sus efectos"],["Tres puntos de apoyo","Subir y bajar escaleras con las manos libres"],
+ ["Usa tu candado","Bloquear siempre que repares o limpies un equipo"],["Solo trabajos autorizados","Si no estás capacitado, no lo hagas"]]);
+M(353,"rc","Reglas de oro",1,T,"Las bromas y juegos en el trabajo:",
+ ["Están prohibidos: generan distracción y accidentes","Están permitidos en el descanso dentro del área de trabajo","Mejoran la seguridad","Solo están prohibidos para supervisores"]);
+M(354,"rc","Reglas de oro",1,T,"Tu supervisor te ordena un trabajo de alto riesgo sin PETAR ni controles. ¿Qué haces?",
+ ["Ejerzo mi derecho a decir NO e informo","Lo hago rápido para no tener problemas","Lo hago y luego lo reporto","Le pido a un compañero que lo haga"]);
+M(355,"rc","Reglas de oro",1,T,"Al subir o bajar una escalera debes:",
+ ["Mantener tres puntos de apoyo con las manos libres","Llevar herramientas en las manos","Bajar de espaldas corriendo","Saltar los últimos peldaños"]);
+M(356,"rc","Reglas de oro",1,T,"Las señales de seguridad en la unidad:",
+ ["Advierten peligros reales y deben respetarse siempre","Son decorativas","Solo aplican a visitantes","Se pueden ignorar si conoces el área"]);
+
+/* ---------- NIVEL GERENCIAL / EXPERTO (superintendentes, gerentes, jefes) ---------- */
+M(803,"core","Comité de SSO",3,T,"Entre las funciones del Comité de SSO en minería se encuentra:",
+ ["Aprobar el Programa Anual de SSO y el Reglamento Interno de SSO","Aprobar los sueldos del personal","Elegir a los proveedores de alimentos","Firmar los contratos de los trabajadores"]);
+M(804,"core","Comité de SSO",2,T,"La composición del Comité de SSO es paritaria, es decir:",
+ ["Igual número de representantes del titular y de los trabajadores","Solo representantes de la empresa","Solo representantes de los trabajadores","Un representante por cada área"]);
+VF(808,"core","Liderazgo en SSO",4,T,QVF,[
+ ["El titular minero debe verificar que las empresas contratistas cumplan el reglamento de SSO.",true],
+ ["La alta gerencia puede delegar totalmente la gestión de SSO y no participar en inspecciones ni revisiones.",false]]);
+M(809,"core","Investigación de accidentes",4,T,"El objetivo principal de una investigación de accidentes es:",
+ ["Identificar las causas raíz y aplicar acciones correctivas para evitar la repetición","Encontrar al culpable y sancionarlo","Cumplir solo con el formato","Calcular el costo del accidente"]);
+M(810,"core","Gestión del cambio",4,T,"Antes de cambiar el método de minado o incorporar un equipo nuevo, la gerencia debe asegurar:",
+ ["Una evaluación de riesgos (gestión del cambio), actualización del IPERC, PETS y capacitación del personal","Solo la compra del equipo","Solo la aprobación de costos","Que el proveedor capacite cuando pueda"]);
+M(811,"core","Liderazgo en SSO",4,T,"El liderazgo visible en campo de un gerente o superintendente consiste en:",
+ ["Realizar inspecciones y observaciones en las labores, conversar con el personal y verificar los controles críticos","Revisar solo reportes desde la oficina","Asistir únicamente a reuniones de producción","Delegar todas las visitas a campo"]);
+M(812,"rc","Controles críticos – Gestión",4,T,"La verificación de controles críticos por parte de supervisores y gerentes sirve para:",
+ ["Confirmar en campo que las barreras de los riesgos críticos existen y funcionan","Reemplazar el IPERC continuo","Reducir el número de PETAR","Evitar reportar incidentes"]);
+M(813,"fuego","Plan de emergencias – Gestión",4,T,"Como responsable de área, para que el plan de emergencias funcione debes asegurar:",
+ ["Simulacros periódicos, brigadas capacitadas, equipos de emergencia operativos y refugios abastecidos","Que el plan esté solo archivado","Que solo la brigada lo conozca","Simulacros únicamente después de un accidente"]);
+
+/* ---------- TEMAS DEL FORMATO ANEXO 04 (complemento) ---------- */
+M(900,"core","Anexo 04 – Inducción",1,T,"La inducción y orientación básica del Anexo 04 la debe recibir:",
+ ["Todo trabajador nuevo (del titular, contratista o conexo) antes de iniciar sus labores","Solo el personal de interior mina","Solo los supervisores","Solo quien ya tuvo un accidente"]);
+M(901,"core","Anexo 04 – Inducción",1,T,"Uno de los propósitos de la inducción y orientación básica es:",
+ ["Dar a conocer al nuevo trabajador las reglas de SSO de la unidad minera para que trabaje de forma segura","Reemplazar la capacitación específica en el puesto","Evaluar el rendimiento de producción","Asignar el horario de trabajo"]);
+M(902,"core","Rol del trabajador en el programa de SSO",1,T,"El rol del trabajador en el programa de SSO es:",
+ ["Participar activamente: cumplir estándares y PETS, reportar incidentes, hacer su IPERC y asistir a las capacitaciones","Solo cumplir su horario","Esperar a que el supervisor lo haga todo","Participar solo si hay un accidente"]);
+M(903,"core","Sistema de gestión de SSO",2,T,"El Sistema de Gestión de SSO de la unidad minera comprende:",
+ ["Política, planificación (IPERC, Programa Anual), implementación, verificación y mejora continua","Solo el reglamento interno","Solo la entrega de EPP","Solo las estadísticas de accidentes"]);
+M(904,"core","Comité de SSO",1,T,"El Comité de SSO de la unidad minera está conformado por:",
+ ["Representantes del titular minero y representantes de los trabajadores","Solo el personal de vigilancia","Solo los gerentes","Solo los trabajadores nuevos"]);
+M(905,"core","Comité de SSO",2,T,"Los representantes de los trabajadores ante el Comité de SSO se eligen mediante:",
+ ["Elección universal, secreta y directa de los trabajadores","Designación del gerente","Sorteo entre supervisores","Antigüedad en la empresa"]);
+M(906,"core","Higiene ocupacional – Ergonomía",1,T,"Son factores de riesgo disergonómico:",
+ ["Posturas forzadas, movimientos repetitivos y manipulación manual de cargas","El ruido y la vibración","Los virus y bacterias","Los gases de voladura"]);
+R(907,"core","Higiene ocupacional – Agentes",1,T,"Relaciona cada agente de higiene ocupacional con su ejemplo:",[
+ ["Agente físico","Ruido, vibración, temperaturas extremas"],["Agente químico","Polvo, gases, humos y vapores"],
+ ["Agente biológico","Virus, bacterias y hongos"],["Factor ergonómico","Posturas forzadas y carga manual"]]);
+M(908,"core","Trabajos de alto riesgo",1,T,"Según el D.S. 024-2016-EM, los trabajos de alto riesgo (en altura, en caliente, en espacios confinados, entre otros) requieren:",
+ ["PETAR, además de PETS e IPERC continuo","Solo la orden verbal del supervisor","Solo el ATS","Ningún permiso si el trabajador es experto"]);
+VF(909,"core","Reglamento interno y tránsito",1,T,QVF,[
+ ["El Reglamento Interno de SSO y las reglas de tránsito se dan a conocer en la inducción y son de cumplimiento obligatorio.",true],
+ ["Los contratistas no están obligados a cumplir el Reglamento Interno de SSO del titular.",false]]);
+M(910,"core","Desempeño en SSO de la unidad",1,T,"Conocer el desempeño pasado y presente en SSO de la unidad (accidentes, incidentes, días sin accidentes) sirve para:",
+ ["Aprender de los eventos ocurridos y no repetirlos","Saber cuántos bonos se pagarán","Nada, es solo información","Comparar sueldos"]);
+
+/* ---------- FUEGO, EXTINTORES, DISTANCIAS Y EMERGENCIAS ---------- */
+M(400,"fuego","El fuego",1,T,"Los cuatro elementos del tetraedro del fuego son:",
+ ["Combustible, oxígeno, calor y reacción en cadena","Agua, tierra, aire y fuego","Humo, ceniza, chispa y calor","Madera, papel, gas y aceite"]);
+M(401,"fuego","El fuego",1,T,"Para apagar un fuego se debe:",
+ ["Eliminar al menos uno de los elementos del tetraedro del fuego","Agregar más oxígeno","Agregar combustible","Esperar a que crezca"]);
+M(402,"fuego","Tipos de fuego",1,T,"Un fuego de madera, papel, trapos o cartón es de clase:",["A","B","C","D"]);
+M(403,"fuego","Tipos de fuego",1,T,"Un fuego de gasolina, petróleo, aceite o thinner es de clase:",["B","A","C","K"]);
+M(404,"fuego","Tipos de fuego",1,T,"Un fuego en un tablero o equipo eléctrico energizado es de clase:",["C","A","D","K"]);
+M(405,"fuego","Tipos de fuego",2,T,"Los fuegos de clase D corresponden a:",
+ ["Metales combustibles (magnesio, titanio, sodio)","Papel y cartón","Aceites de cocina","Equipos eléctricos"]);
+M(406,"fuego","Tipos de fuego",1,SERV,"El fuego de aceites y grasas de cocina (freidoras) es de clase:",["K","A","C","D"]);
+R(407,"fuego","Tipos de fuego",1,T,"Relaciona cada clase de fuego con su material combustible:",[
+ ["Clase A","Sólidos: madera, papel, trapos"],["Clase B","Líquidos inflamables: gasolina, petróleo"],
+ ["Clase C","Equipos eléctricos energizados"],["Clase K","Aceites y grasas de cocina"]]);
+R(408,"fuego","Extintores",2,T,"Relaciona cada tipo de extintor con su uso:",[
+ ["PQS ABC (polvo químico seco)","Fuegos clase A, B y C"],["CO₂ (dióxido de carbono)","Fuegos B y C; equipos eléctricos y electrónicos"],
+ ["Acetato de potasio (clase K)","Freidoras y aceites de cocina"],["Agua presurizada","Solo fuegos clase A"]]);
+M(409,"fuego","Extintores",1,T,"El orden correcto para usar un extintor (P.A.S.S.) es:",
+ ["Retirar el seguro → Apuntar a la base → Apretar la palanca → Mover de lado a lado","Apretar la palanca → Retirar el seguro → Apuntar al humo","Apuntar a las llamas altas → Apretar → Retirar el seguro","Agitar → Lanzar el extintor al fuego"]);
+M(410,"fuego","Extintores",1,T,"Al usar un extintor, debes apuntar la boquilla:",["A la base de las llamas","A la parte alta de las llamas","Al humo","Al techo"]);
+M(411,"fuego","Extintores",1,T,"El extintor más usado en interior mina y en la mayoría de áreas de la unidad es:",["PQS (polvo químico seco) ABC","De agua","De espuma","De arena"]);
+VF(412,"fuego","Extintores",1,T,QVF,[
+ ["Se puede usar agua para apagar un fuego en un tablero eléctrico energizado.",false],
+ ["Antes de usar un extintor se verifica su presión (manómetro en verde) y su tarjeta de inspección.",true]]);
+M(413,"fuego","Extintores",1,["cocina","campamento"],"Si se prende el aceite de una sartén, debes:",
+ ["Cortar el gas y tapar la sartén (o usar extintor clase K); nunca echar agua","Echarle agua","Soplar el fuego","Llevar la sartén corriendo al lavadero"]);
+M(414,"fuego","Distancias",2,T,"¿A qué distancia aproximada del fuego debes ubicarte para descargar un extintor portátil?",
+ ["Entre 2 y 3 metros","Pegado a las llamas","A 20 metros","Dentro del humo"]);
+M(415,"fuego","Extintores",2,T,"Al combatir un amago de incendio al aire libre, debes ubicarte:",
+ ["Con el viento a tu espalda (a favor del viento)","Contra el viento","Encima del fuego","Del lado donde va el humo"]);
+M(416,"fuego","Extintores",2,T,"La inspección de los extintores se realiza como mínimo:",
+ ["Mensualmente, registrándola en su tarjeta","Cada 5 años","Solo después de usarlo","Nunca"]);
+M(419,"fuego","Emergencias",1,T,"Ante un incendio que no puedes controlar con un extintor:",
+ ["Evacuar, dar la alarma y dirigirte al punto de reunión","Seguir intentando hasta apagarlo","Esconderte en el baño","Regresar por tus pertenencias"]);
+M(420,"fuego","Emergencias",1,SUB,"Ante un incendio en interior mina, debes:",
+ ["Colocarte el autorrescatador y evacuar hacia aire fresco o al refugio minero","Quedarte en el frente","Correr hacia el humo","Quitarte el casco"]);
+M(421,"fuego","Emergencias",2,SUB,"Una vez colocado el autorrescatador:",
+ ["No se retira de la boca hasta llegar a aire fresco o al refugio","Se puede quitar para hablar","Se retira a los 2 minutos","Se comparte con otro trabajador"]);
+R(422,"fuego","Distancias",2,T,"Relaciona cada concepto con su distancia o valor:",[
+ ["Trabajo en altura","Desde 1.80 m"],["Radio libre de inflamables en trabajo en caliente","11 m"],
+ ["Uso de extintor portátil","Entre 2 y 3 m del fuego"],["Ruido que exige protector auditivo","Más de 85 dB(A)"]]);
+M(423,"fuego","Plan de emergencias",1,T,"Dentro de la unidad minera, el número de emergencia es:",["5555","105","911","116"]);
+M(424,"fuego","Plan de emergencias",1,T,"Al llamar por una emergencia, lo primero que debes decir es:",
+ ["«Esta es una llamada de emergencia» e identificarte","Tu horario de trabajo","Nada, esperar a que pregunten","El nombre de tu empresa solamente"]);
+M(425,"fuego","Plan de emergencias",1,T,"Durante un sismo, si estás dentro de una edificación:",
+ ["Mantener la calma, alejarte de ventanas y ubicarte en la zona segura; luego evacuar al punto de reunión","Usar el ascensor","Saltar por la ventana","Correr por las escaleras mientras tiembla"]);
+M(426,"fuego","Plan de emergencias",1,T,"Una señal VERDE con una persona corriendo hacia una puerta indica:",
+ ["Salida o ruta de evacuación","Prohibición","Peligro eléctrico","Uso obligatorio de casco"]);
+VF(427,"fuego","Plan de emergencias",2,T,QVF,[
+ ["Ante la alarma de evacuación debes regresar por tus pertenencias.",false],
+ ["El punto de reunión es el lugar seguro donde se cuenta al personal después de evacuar.",true]]);
+M(429,"fuego","Emergencias",1,U(SERV,["almacen"]),"Si detectas olor a gas (GLP) en un ambiente cerrado:",
+ ["Cerrar la válvula, ventilar, no accionar interruptores ni encender fuego, y reportar","Encender la luz para buscar la fuga","Prender un fósforo para ver dónde fuga","Ignorarlo"]);
+
+/* ---------- ESPECÍFICAS POR ÁREA ---------- */
+/* MINA */
+M(500,"area","Operación mina",1,["mina"],"Al llegar a tu labor, lo primero que debes hacer es:",
+ ["Verificar ventilación, desatar e inspeccionar la labor y hacer el IPERC continuo","Perforar de inmediato","Tomar tu refrigerio","Encender el equipo y empezar"]);
+M(501,"area","Operación mina",1,["mina","geomecanica","ventilacion","ingenieria"],"En interior mina, la lámpara minera y el autorrescatador son:",
+ ["Obligatorios para todo el que ingresa","Opcionales","Solo para supervisores","Solo para el turno noche"]);
+VF(502,"area","Operación mina",1,["mina"],QVF,[
+ ["El perforista puede perforar en restos de taladros (tacos) si están limpios.",false],
+ ["Al terminar la guardia se deben reportar los tiros cortados al relevo.",true]]);
+M(503,"area","Operación mina",2,["mina"],"Durante la perforación se usa agua principalmente para:",
+ ["Controlar el polvo de sílice y enfriar el barreno","Lavar la ropa","Refrescar al perforista","Limpiar el casco"]);
+M(504,"area","Operación mina",2,["mina","mant_mecanico"],"El operador de scoop, antes de iniciar la guardia, debe:",
+ ["Realizar el check-list pre-uso del equipo","Desconectar la alarma de retroceso","Llevar pasajeros en el cucharón","Operar sin luces para ahorrar batería"]);
+M(505,"area","Operación mina",2,["mina"],"Una labor está liberada para trabajar cuando:",
+ ["El supervisor da su V°B° al IPERC continuo después de verificar la labor","El trabajador lo decide solo","Termina el turno anterior","Nunca se libera"]);
+VF(507,"area","Supervisión mina",3,["mina","sso"],QVF,[
+ ["En labores de alto riesgo se debe imponer la presencia permanente de un supervisor.",true],
+ ["El supervisor puede liberar una labor sin medir gases si el trabajador dice que está ventilada.",false]]);
+M(508,"area","Operación mina",2,["mina"],"En una chimenea convencional, el perforista debe:",
+ ["Trabajar con arnés anclado a la línea de vida y plataforma bien instalada","Trabajar sin arnés para moverse mejor","Pararse sobre la carga de mineral","Subir sin escalera"]);
+M(509,"area","Operación mina",1,["mina","ingenieria","geomecanica","ventilacion"],"Los refugios peatonales en rampas y galerías sirven para:",
+ ["Protegerse del paso de equipos y vehículos","Guardar herramientas","Descansar durante el turno","Almacenar explosivos"]);
+
+/* GEOMECÁNICA */
+M(520,"area","Geomecánica",1,["geomecanica","mina"],"La función del sostenimiento (pernos, malla, shotcrete) es:",
+ ["Estabilizar el macizo rocoso y evitar la caída de rocas","Decorar la labor","Mejorar la iluminación","Ventilar la labor"]);
+R(521,"area","Geomecánica",2,["geomecanica","mina"],"Relaciona cada elemento de sostenimiento con su descripción:",[
+ ["Split set","Perno de fricción"],["Shotcrete","Concreto lanzado"],["Malla electrosoldada","Retiene fragmentos pequeños de roca"],["Cuadros de madera o cimbras","Sostenimiento para roca muy mala"]]);
+M(522,"area","Geomecánica",2,["geomecanica","mina"],"La cartilla geomecánica (GSI) de la labor indica:",
+ ["El tipo de sostenimiento según la calidad de la roca","El horario de trabajo","Los EPP de cocina","El nivel de ruido"]);
+VF(525,"area","Geomecánica",1,["geomecanica"],QVF,[
+ ["El mapeo geomecánico se puede hacer bajo techo sin desatar para ganar tiempo.",false],
+ ["Pernos sueltos o malla deformada se reportan para reforzar el sostenimiento.",true]]);
+M(527,"area","Geomecánica",1,["geomecanica","mina"],"Si al golpear el techo con la barretilla la roca «suena hueca»:",
+ ["Hay roca suelta: desatarla o reportarla antes de trabajar debajo","Es normal, se sigue trabajando","Indica que hay agua","Significa que la roca es muy buena"]);
+
+/* VENTILACIÓN */
+M(540,"area","Ventilación",1,["ventilacion","mina"],"La función de la manga de ventilación es:",
+ ["Llevar aire fresco hasta el frente de trabajo","Transportar agua","Proteger cables","Señalizar la labor"]);
+M(541,"area","Ventilación",2,["ventilacion","sso"],"Antes de usar un detector de gases, este debe estar:",
+ ["Calibrado y con prueba de respuesta (bump test)","Recién comprado","Apagado","Sin batería para ahorrar"]);
+M(542,"area","Ventilación",3,["ventilacion","ingenieria"],"Según el D.S. 024-2016-EM, la velocidad del aire en labores de trabajo no debe ser menor de:",["20 m/min","1 m/min","500 m/min","1000 m/min"]);
+M(543,"area","Ventilación",3,["ventilacion","ingenieria"],"La cantidad mínima de aire por trabajador en labores entre 3000 y 4000 m.s.n.m. es:",["5 m³/min","1 m³/min","20 m³/min","0.5 m³/min"]);
+M(544,"area","Ventilación",1,["ventilacion","mina","sso"],"El monóxido de carbono (CO) es muy peligroso porque:",
+ ["Es incoloro, inodoro e impide que la sangre transporte oxígeno","Huele muy fuerte","Es de color rojo","Solo afecta a la piel"]);
+R(545,"area","Ventilación",2,["ventilacion","sso"],"Relaciona cada gas con su característica:",[
+ ["CO (monóxido de carbono)","Gas de motores diésel y voladura; inodoro"],["NO₂ (dióxido de nitrógeno)","Gas rojizo de voladura; irrita los pulmones"],
+ ["CO₂ (dióxido de carbono)","Más pesado que el aire; se acumula en zonas bajas"],["O₂ por debajo de 19.5 %","Atmósfera deficiente en oxígeno"]]);
+M(546,"area","Ventilación",3,["ventilacion"],"Para equipos diésel en interior mina se exige un caudal de aire de:",["3 m³/min por cada HP","0.1 m³/min por HP","1 m³/min por equipo","No se exige caudal"]);
+VF(547,"area","Ventilación",2,["ventilacion","mina"],QVF,[
+ ["Si el ventilador auxiliar está apagado no se ingresa a la labor ciega hasta restablecer la ventilación.",true],
+ ["Se puede doblar o cortar la manga de ventilación para que pase un equipo.",false]]);
+M(548,"area","Ventilación",1,["ventilacion","mina"],"Si el ventilador auxiliar se detiene mientras trabajas en una labor ciega:",
+ ["Salir a zona ventilada y reportarlo de inmediato","Seguir trabajando","Avanzar más adentro","Apagar la lámpara"]);
+
+/* PLANTA */
+M(560,"area","Planta concentradora",1,["planta","mant_mecanico"],"En una faja transportadora, el cordón de parada de emergencia sirve para:",
+ ["Detener la faja de inmediato ante una emergencia","Acelerar la faja","Colgar herramientas","Sujetarse al caminar"]);
+M(561,"area","Planta concentradora",1,["planta"],"Para limpiar derrames de mineral bajo una faja, la faja debe estar:",
+ ["Detenida y bloqueada (LOTO)","En movimiento lento","En movimiento con guarda abierta","Funcionando, pero con cuidado"]);
+M(562,"area","Planta concentradora",2,["planta","sso"],"El cianuro de sodio puede liberar gas cianhídrico (HCN) mortal si:",
+ ["La solución se acidifica (pH bajo)","Se mantiene alcalina","Se guarda en su envase","Se rotula correctamente"]);
+M(563,"area","Planta concentradora",2,["planta","mant_mecanico"],"Según el código de colores de tuberías de la unidad, el color PÚRPURA identifica:",
+ ["Cianuro de sodio al 5 %","Agua potable","Aire comprimido","Petróleo"]);
+M(564,"area","Planta concentradora",1,["planta","construccion"],"La cal viva puede causar:",["Quemaduras químicas en piel y ojos","Hipotermia","Silicosis inmediata","Ningún daño"]);
+M(565,"area","Planta concentradora",2,["planta"],"Ante una salpicadura química en el cuerpo debes ir a:",
+ ["La ducha de emergencia y lavaojos durante al menos 15 minutos","El comedor","Tu casillero a cambiarte","La oficina a reportar primero"]);
+VF(567,"area","Planta concentradora",2,["planta"],QVF,[
+ ["En el área de molinos el ruido supera los 85 dB, por eso la protección auditiva es obligatoria.",true],
+ ["Se puede ingresar a una tolva o chute sin permiso si es para destrabarlo rápido.",false]]);
+M(568,"area","Planta concentradora",3,["planta","mant_mecanico"],"Antes de ingresar a un molino para cambio de forros se requiere:",
+ ["PETAR de espacio confinado, bloqueo de todas las energías, medición de atmósfera y vigía","Solo apagar el molino","Solo la autorización verbal del operador","Esperar 5 minutos"]);
+M(569,"area","Laboratorio",2,["planta"],"En el laboratorio químico, para diluir un ácido se debe:",
+ ["Agregar el ácido al agua lentamente","Agregar el agua al ácido de golpe","Mezclarlos en un envase de bebida","Calentar el ácido primero"]);
+
+/* MANTENIMIENTO MECÁNICO */
+M(580,"area","Mantenimiento mecánico",1,["mant_mecanico","mant_electrico"],"Antes de reparar o limpiar un equipo debes:",
+ ["Bloquearlo con tu candado y tarjeta personal","Pedir que nadie lo encienda","Desconectarlo sin bloquear","Hacerlo rápido"]);
+M(581,"area","Mantenimiento mecánico",2,["mant_mecanico"],"Al inflar o reparar un neumático de equipo pesado:",
+ ["Usar jaula de inflado y no ubicarse frente al aro (línea de fuego)","Pararse frente al aro","Inflarlo al máximo sin manómetro","Golpear el aro con el neumático inflado"]);
+M(582,"area","Mantenimiento mecánico",2,["mant_mecanico"],"Para trabajar debajo de un equipo levantado con gata se debe:",
+ ["Colocar soportes (caballetes o tacos) certificados; nunca confiar solo en la gata","Confiar en la gata hidráulica","Dejar el motor encendido","Trabajar rápido"]);
+M(583,"area","Mantenimiento mecánico",1,["mant_mecanico","construccion"],"El EPP del soldador incluye:",
+ ["Careta de soldar, casaca, guantes y escarpines de cuero y respirador para humos","Lentes de sol","Guantes de tela","Ropa sintética"]);
+M(584,"area","Mantenimiento mecánico",2,["mant_mecanico","construccion"],"Los cilindros de oxígeno y acetileno deben:",
+ ["Estar sujetos, en posición vertical, con válvulas antirretorno","Estar echados en el piso","Guardarse junto a combustibles","Usarse sin manómetros"]);
+VF(585,"area","Mantenimiento mecánico",3,["mant_mecanico","mant_electrico"],QVF,[
+ ["La energía hidráulica residual puede mover un componente aunque el motor esté apagado.",true],
+ ["En un bloqueo grupal basta con el candado del supervisor.",false]]);
+M(586,"area","Mantenimiento mecánico",3,["mant_mecanico","mant_electrico"],"En un bloqueo grupal se utiliza:",
+ ["Una caja de bloqueo grupal donde cada trabajador coloca su candado","Un solo candado para todos","Solo una tarjeta","Nada, basta con avisar"]);
+M(587,"area","Mantenimiento",1,["mant_mecanico","mant_electrico","construccion"],"Al usar un esmeril o amoladora debes:",
+ ["Usar lentes, careta facial y guantes, con la guarda colocada","Retirar la guarda para mayor alcance","Usar un disco más grande del indicado","Trabajar sin lentes si es rápido"]);
+
+/* MANTENIMIENTO ELÉCTRICO */
+M(600,"area","Mantenimiento eléctrico",1,["mant_electrico","mant_mecanico"],"Si un equipo eléctrico tiene cables pelados:",
+ ["No usarlo, rotularlo y reportarlo","Cubrirlo con cinta y seguir","Usarlo con guantes de tela","Ignorarlo"]);
+R(601,"area","5 reglas de oro de la electricidad",2,["mant_electrico"],"Relaciona cada regla de oro de la electricidad con su orden:",[
+ ["1.ª regla","Cortar todas las fuentes de tensión"],["2.ª regla","Bloquear y señalizar los equipos de corte"],
+ ["3.ª regla","Verificar la ausencia de tensión"],["4.ª regla","Poner a tierra y en cortocircuito"]]);
+M(602,"area","5 reglas de oro de la electricidad",2,["mant_electrico"],"La quinta regla de oro de la electricidad es:",
+ ["Señalizar y delimitar la zona de trabajo","Energizar el equipo para probar","Retirar la puesta a tierra antes de trabajar","Trabajar sin guantes"]);
+M(603,"area","Mantenimiento eléctrico",2,["mant_electrico"],"Para verificar la ausencia de tensión se utiliza:",
+ ["Un detector de tensión adecuado al nivel de tensión","La mano","Un destornillador común","La vista"]);
+M(604,"area","Mantenimiento eléctrico",2,["mant_electrico"],"Los guantes dieléctricos deben:",
+ ["Ser de la clase adecuada a la tensión e inspeccionarse antes de usarlos","Ser de cuero","Usarse rotos si son pequeños los agujeros","Lavarse con solvente"]);
+M(605,"area","Mantenimiento eléctrico",3,["mant_electrico"],"El arco eléctrico (arc flash) puede causar:",
+ ["Quemaduras graves, lesiones oculares y proyección de material fundido","Solo un ruido fuerte","Ningún daño con ropa de algodón","Solo cortes leves"]);
+VF(606,"area","Mantenimiento eléctrico",1,["mant_electrico"],QVF,[
+ ["Solo personal capacitado y autorizado puede manipular tableros eléctricos.",true],
+ ["Se puede puentear un interruptor diferencial si salta muy seguido.",false]]);
+
+/* COCINA */
+M(623,"area","Cocina",1,["cocina"],"Los cuchillos deben:",
+ ["Estar afilados, guardarse en su lugar y transportarse con la punta hacia abajo","Dejarse dentro del lavadero con agua jabonosa","Lanzarse al compañero","Usarse para abrir latas"]);
+VF(627,"area","Cocina",1,["cocina"],QVF,[
+ ["El piso mojado debe señalizarse y secarse de inmediato.",true],
+ ["En cocina se pueden usar zapatillas comunes si son cómodas.",false]]);
+M(628,"area","Cocina",1,["cocina"],"Si una olla grande está muy pesada para levantarla solo:",
+ ["Pedir ayuda o usar un carrito","Levantarla igual con la espalda doblada","Arrastrarla con el contenido caliente","Esperar a que alguien más la mueva sin avisar"]);
+M(629,"area","Cocina",2,["cocina"],"La campana extractora y sus filtros deben:",
+ ["Limpiarse periódicamente para evitar acumulación de grasa e incendios","Limpiarse solo una vez al año","Mantenerse apagados","Cubrirse con plástico"]);
+M(630,"area","Cocina",2,["cocina"],"Al encender manualmente una cocina u horno a gas:",
+ ["Encender primero el chispero o fósforo y luego abrir la llave del gas","Abrir la llave y esperar que se acumule gas","Encender con el horno cerrado","Usar papel encendido desde lejos"]);
+
+/* CAMPAMENTOS */
+M(640,"area","Campamentos y limpieza",1,["campamento","cocina"],"Nunca se debe mezclar lejía (hipoclorito) con:",
+ ["Amoníaco o productos ácidos, porque generan gases tóxicos","Agua para diluirla","Nada, siempre se mezcla con todo","Jabón de manos"]);
+M(641,"area","Campamentos y limpieza",1,["campamento"],"Al limpiar baños y habitaciones con químicos debes usar:",
+ ["Guantes de jebe o nitrilo, lentes y mascarilla si lo indica la HDS","Ningún EPP","Solo guantes de tela","Sandalias"]);
+M(644,"area","Campamentos y limpieza",1,["campamento"],"Al tender camas o voltear colchones:",
+ ["Doblar las rodillas, mantener la espalda recta y pedir ayuda para cargas pesadas","Doblar la espalda con las piernas rectas","Girar el tronco con el peso","Hacerlo siempre sola o solo"]);
+VF(645,"area","Lavandería",1,["campamento"],QVF,[
+ ["Las planchas y secadoras se desconectan al terminar el trabajo.",true],
+ ["Se puede secar la ropa sobre las estufas eléctricas.",false]]);
+M(646,"area","Campamentos y limpieza",1,["campamento"],"Si encuentras una jeringa o vidrio roto en una habitación:",
+ ["No recogerlo con la mano: usar pinza o recogedor, ponerlo en un recipiente rígido y reportar","Recogerlo con la mano","Botarlo al tacho común","Dejarlo ahí"]);
+M(648,"area","Campamentos",2,["campamento"],"Como supervisor de hotelería, al recibir un nuevo producto de limpieza debes asegurar:",
+ ["Que tenga su HDS, esté rotulado y el personal sepa qué EPP usar","Que sea el más barato","Que se trasvase a botellas de bebida","Que se guarde junto a los alimentos"]);
+
+/* TRANSPORTE */
+M(660,"core","Reglas de tránsito",1,T,"El cinturón de seguridad en los vehículos de la unidad es:",
+ ["Obligatorio para el conductor y todos los pasajeros","Solo para el conductor","Opcional en tramos cortos","Solo en carretera asfaltada"]);
+M(661,"area","Transporte",1,["transporte"],"Si sientes sueño mientras conduces:",
+ ["Detenerte en un lugar seguro, descansar y avisar","Subir el volumen de la radio y seguir","Acelerar para llegar antes","Abrir la ventana y seguir"]);
+M(662,"area","Transporte",2,["transporte"],"El manejo defensivo consiste en:",
+ ["Conducir previendo los errores de otros y las condiciones adversas para evitar accidentes","Conducir rápido para evitar a los demás","Usar la bocina todo el tiempo","Defender tu carril a toda costa"]);
+M(663,"area","Transporte",2,["transporte"],"Al estacionar un vehículo en pendiente dentro de la mina:",
+ ["Freno de estacionamiento, cuñas en las ruedas y ruedas giradas hacia el talud","Dejarlo en neutro sin cuñas","Dejar el motor encendido sin conductor","Estacionar en medio de la vía"]);
+M(664,"area","Transporte",2,["transporte"],"El uso del celular mientras conduces:",["Está prohibido","Está permitido con una mano","Está permitido en rectas","Está permitido si es urgente"]);
+M(665,"area","Transporte",2,["transporte"],"Ante neblina o polvo intenso en la vía:",
+ ["Reducir la velocidad, encender luces bajas y aumentar la distancia con el vehículo de adelante","Encender luces altas y acelerar","Detenerse en plena curva","Seguir de cerca al vehículo de adelante"]);
+VF(666,"area","Transporte",3,["transporte"],QVF,[
+ ["El conductor debe respetar los límites de velocidad de la unidad aunque la vía esté libre.",true],
+ ["Se puede conducir con un poco de alcohol en la sangre si no hay síntomas.",false]]);
+M(667,"area","Transporte",1,["transporte","almacen"],"Los puntos ciegos de un equipo pesado son:",
+ ["Zonas alrededor del equipo que el operador no puede ver","Las luces del equipo","Los espejos","El tablero de control"]);
+
+/* ALMACÉN */
+M(681,"core","Higiene ocupacional – Ergonomía",1,T,"Para levantar una carga del piso debes:",
+ ["Flexionar las rodillas, mantener la espalda recta y la carga cerca del cuerpo","Doblar la espalda con las piernas rectas","Girar el tronco con la carga","Levantarla con un solo brazo"]);
+M(682,"area","Almacén",2,["almacen"],"En las estanterías, los materiales se apilan:",
+ ["Los más pesados abajo, sin exceder la capacidad del rack","Los pesados arriba","Sin ningún orden","Hasta el techo"]);
+M(683,"area","Almacén",2,["almacen"],"Al conducir un montacargas cargado en una pendiente:",
+ ["La carga debe ir hacia arriba de la pendiente (subir de frente, bajar en retroceso)","La carga debe ir hacia abajo","Se gira en la pendiente","Se levanta la carga al máximo"]);
+M(684,"area","Almacén",2,["almacen","planta"],"Los productos químicos en el almacén se guardan:",
+ ["Por compatibilidad química, con bandeja antiderrame y su HDS disponible","Todos juntos","Junto a los alimentos","Sin rotular"]);
+M(685,"area","Almacén",3,["almacen","mina"],"Los polvorines deben estar:",
+ ["Autorizados por SUCAMEC, con acceso restringido y lejos de fuentes de calor","En cualquier labor","Junto al comedor","Sin control de ingreso"]);
+VF(686,"area","Almacén",1,["almacen"],QVF,[
+ ["Está prohibido pararse debajo de una carga levantada por el montacargas.",true],
+ ["Se puede transportar personas en las uñas del montacargas.",false]]);
+
+/* CONSTRUCCIÓN */
+M(700,"area","Construcción civil",1,["construccion"],"Los andamios deben tener:",
+ ["Barandas, rodapiés, plataforma completa y tarjeta de inspección","Solo tablas sueltas","Nada si son bajos","Amarres a cables eléctricos"]);
+M(701,"area","Construcción civil",1,["construccion","mant_mecanico","mant_electrico"],"Una escalera portátil debe sobresalir del punto de apoyo superior al menos:",["1 m","10 cm","No debe sobresalir","3 m"]);
+M(702,"area","Construcción civil",2,["construccion","mant_electrico"],"La inclinación correcta de una escalera portátil es:",
+ ["Relación 4 a 1: por cada 4 m de altura, la base a 1 m de la pared","Totalmente vertical","Relación 1 a 1","Relación 10 a 1"]);
+M(703,"area","Construcción civil",2,["construccion"],"En una excavación, el material extraído debe colocarse:",
+ ["Alejado del borde (mínimo 0.60 m) para evitar derrumbes y caída de material","Al borde mismo de la zanja","Dentro de la zanja","Sobre los trabajadores"]);
+M(704,"area","Construcción civil",2,["construccion"],"El cemento y el concreto fresco pueden causar:",
+ ["Dermatitis y quemaduras químicas por su alcalinidad","Hipotermia","Ceguera inmediata","Ningún daño"]);
+VF(706,"area","Construcción civil",1,["construccion"],QVF,[
+ ["Las varillas de fierro expuestas deben protegerse con capuchones.",true],
+ ["Se puede trabajar en el borde de una losa sin protección si el trabajo es rápido.",false]]);
+
+/* INGENIERÍA / GEOLOGÍA / PLANEAMIENTO */
+M(720,"area","Ingeniería y geología",2,["ingenieria"],"Antes de un levantamiento topográfico en interior mina, el topógrafo debe:",
+ ["Coordinar con el supervisor de la zona, verificar ventilación y desatado, y hacer su IPERC continuo","Ingresar directamente","Trabajar en la vía sin señalizar","Esperar a que pase la voladura dentro de la labor"]);
+M(721,"area","Planeamiento",3,["ingenieria"],"Al elaborar el plan de minado, el ingeniero de planeamiento debe considerar:",
+ ["Los estudios geomecánicos, de ventilación e hidrogeológicos, además del IPERC","Solo la producción","Solo los costos","Solo el cronograma de vacaciones"]);
+M(723,"area","Ingeniería y geología",2,["ingenieria","mina"],"Para muestrear un frente recién disparado, el muestrero debe:",
+ ["Esperar la ventilación, verificar el desatado y trabajar bajo techo sostenido","Ingresar inmediatamente","Trabajar bajo techo sin desatar","Ir solo sin avisar"]);
+VF(724,"area","Planeamiento",3,["ingenieria","sso"],QVF,[
+ ["Un cambio en el método de minado requiere actualizar el IPERC de línea base y los PETS.",true],
+ ["Los planos de ventilación no son necesarios si la mina es pequeña.",false]]);
+M(726,"area","Topografía",1,["ingenieria"],"Al acompañar al topógrafo en una labor, el portamira debe:",
+ ["Ubicarse bajo techo desatado y sostenido, fuera de la vía de equipos","Pararse en medio de la rampa","Trabajar bajo roca suelta","Ir sin lámpara"]);
+M(727,"area","Estadísticas de seguridad",3,["ingenieria","sso"],"El índice de frecuencia (IF) de accidentes se calcula como:",
+ ["N.° de accidentes × 1 000 000 / horas-hombre trabajadas","Días perdidos × 1000","Horas-hombre / N.° de trabajadores","N.° de accidentes / 12"]);
+
+/* SSO / MEDIO AMBIENTE / SALUD */
+M(740,"core","Comité de SSO",3,T,"Según el D.S. 024-2016-EM, el titular debe constituir un Comité de SSO cuando tiene:",["20 o más trabajadores","5 trabajadores","100 trabajadores","1 trabajador"]);
+M(741,"core","Comité de SSO",3,T,"El Comité de SSO se reúne de forma ordinaria:",["Una vez al mes","Una vez al año","Cada 5 años","Solo si hay un accidente mortal"]);
+M(744,"core","Investigación de accidentes",3,T,"En la investigación de accidentes, un «factor personal» es una causa:",["Básica","Inmediata","Por falta de control","Ambiental"]);
+VF(746,"area","Gestión de SSO",3,["sso"],QVF,[
+ ["El accidente mortal debe notificarse a la autoridad dentro de las 24 horas.",true],
+ ["Los incidentes sin lesión no necesitan registrarse.",false]]);
+R(747,"area","Estadísticas de seguridad",3,["sso"],"Relaciona cada indicador con su fórmula o significado:",[
+ ["Índice de Frecuencia (IF)","N.° accidentes × 1 000 000 / HHT"],["Índice de Severidad (IS)","Días perdidos × 1 000 000 / HHT"],
+ ["Índice de Accidentabilidad (IA)","IF × IS / 1000"],["HHT","Horas-hombre trabajadas"]]);
+M(748,"core","Gestión de SSO",2,T,"En la matriz IPERC del D.S. 024-2016-EM, el riesgo se evalúa combinando:",
+ ["Severidad y probabilidad","Edad y experiencia","Costo y tiempo","Cantidad de trabajadores y turnos"]);
+M(749,"area","Gestión de SSO",2,["sso"],"Un vigía en un trabajo de alto riesgo debe:",
+ ["Permanecer en su puesto sin hacer otras tareas y alertar o paralizar ante desvíos","Ayudar en la tarea principal","Retirarse cuando el trabajo va bien","Vigilar varias labores a la vez"]);
+M(750,"core","Primeros auxilios",2,T,"En la RCP de un adulto, la frecuencia recomendada de compresiones es de:",["100 a 120 por minuto","20 a 30 por minuto","200 por minuto","10 por minuto"]);
+
+/* ADMINISTRACIÓN / OFICINAS / VISITANTES */
+M(760,"core","Higiene ocupacional – Ergonomía",1,["administracion","ingenieria","sso","almacen","campamento"],"La parte superior de la pantalla de la computadora debe estar:",
+ ["A la altura de los ojos o ligeramente por debajo","Muy por encima de la cabeza","En el piso","A un costado del cuerpo"]);
+M(761,"core","Tránsito peatonal",1,T,"Como peatón dentro de la unidad minera debes:",
+ ["Caminar por las vías peatonales señalizadas y respetar el derecho de vía de los equipos","Cruzar por cualquier lugar","Caminar por el centro de la vía","Ignorar las señales"]);
+M(762,"area","Transporte de personal",1,["administracion","campamento","cocina"],"En el bus de transporte de personal debes:",
+ ["Permanecer sentado con el cinturón abrochado todo el viaje","Ir de pie si hay espacio","Distraer al conductor","Sacar los brazos por la ventana"]);
+VF(763,"area","Visitantes",1,["administracion"],QVF,[
+ ["Un visitante puede ingresar a interior mina sin inducción ni acompañante si es por poco tiempo.",false],
+ ["Los visitantes deben respetar las mismas reglas de seguridad que los trabajadores.",true]]);
+M(764,"core","Higiene ocupacional – Ergonomía",2,["administracion","ingenieria","sso","almacen","campamento"],"Las pausas activas en el trabajo de oficina sirven para:",
+ ["Prevenir fatiga y trastornos musculoesqueléticos","Alargar el refrigerio","Revisar el celular","Nada"]);
+M(765,"area","Plan de emergencias",1,["administracion","campamento","cocina"],"Las zonas seguras en caso de sismo se identifican con una señal:",
+ ["Verde con letras blancas «Zona segura en caso de sismo»","Roja con una calavera","Azul con un casco","Amarilla con un rayo"]);
+M(766,"area","Seguridad patrimonial",1,["administracion"],"Si el vigilante detecta a una persona con aliento alcohólico en la garita de ingreso:",
+ ["No le permite el ingreso y comunica al área de SSO según el procedimiento","Le deja pasar si es conocido","Le pide que entre rápido","Lo ignora"]);
 
 /* ======================================================
-   PREGUNTAS ESPECIALES POR ÁREA (adaptadas)
+   PREGUNTAS ESPECIALES POR ÁREA (IPERC continuo)
 ====================================================== */
 const ESPECIALES_POR_AREA = {
-  mina:[
-    {id:"EM1",t:"IPERC Continuo – Mina",actividad:"Perforación en frente de minado subterráneo",
-     peligroEsperado:["polvo","sílice","roca","desprendimiento","caída"],
-     riesgoEsperado:["silicosis","neumoconiosis","golpe","fractura","lesión","muerte"],
-     severidadCorrecta:4,probabilidadCorrecta:3}
-  ],
-  cocina:[
-    {id:"EC1",t:"IPERC Continuo – Cocina",actividad:"Manipulación de aceite caliente en cocina industrial",
-     peligroEsperado:["quemadura","aceite","calor","fuego","salpicadura"],
-     riesgoEsperado:["quemadura","lesión","incendio","daño"],
-     severidadCorrecta:3,probabilidadCorrecta:3}
-  ],
-  construccion:[
-    {id:"ECC1",t:"IPERC Continuo – Construcción civil",actividad:"Trabajo en andamio a 4 metros de altura",
-     peligroEsperado:["caída","altura","andamio","desequilibrio"],
-     riesgoEsperado:["fractura","muerte","lesión","traumatismo","golpe"],
-     severidadCorrecta:4,probabilidadCorrecta:3}
-  ],
-  planta:[
-    {id:"EP1",t:"IPERC Continuo – Planta",actividad:"Mantenimiento de faja transportadora en operación",
-     peligroEsperado:["atrapamiento","faja","parte móvil","enganche"],
-     riesgoEsperado:["amputación","fractura","muerte","lesión","atrapamiento"],
-     severidadCorrecta:4,probabilidadCorrecta:3}
-  ],
-  mantenimiento:[
-    {id:"EMT1",t:"IPERC Continuo – Mantenimiento",actividad:"Cambio de componente eléctrico sin bloqueo LOTO",
-     peligroEsperado:["electrocución","energía","corriente","arco eléctrico"],
-     riesgoEsperado:["electrocución","muerte","quemadura","paro cardíaco","lesión"],
-     severidadCorrecta:4,probabilidadCorrecta:4}
-  ],
-  almacen:[
-    {id:"EAL1",t:"IPERC Continuo – Almacén",actividad:"Apilamiento manual de sacos de 50 kg",
-     peligroEsperado:["sobreesfuerzo","carga","peso","postura","caída de carga"],
-     riesgoEsperado:["lumbalgia","lesión","fractura","aplastamiento","daño musculoesquelético"],
-     severidadCorrecta:3,probabilidadCorrecta:3}
-  ],
-  general:[
-    {id:"EG1",t:"IPERC Continuo – General",actividad:"Trabajo en altura (más de 1.8 m) sin arnés",
+  mina:[{id:"EM1",t:"IPERC Continuo – Mina",actividad:"Perforación en frente de minado subterráneo",
+     peligroEsperado:["polvo","sílice","silice","roca","desprendimiento","caída","ruido","perforadora"],
+     riesgoEsperado:["silicosis","neumoconiosis","golpe","fractura","lesión","muerte","aplastamiento","hipoacusia"],severidadCorrecta:4,probabilidadCorrecta:3}],
+  geomecanica:[{id:"EGM1",t:"IPERC Continuo – Geomecánica",actividad:"Mapeo geomecánico en labor recién disparada",
+     peligroEsperado:["roca","suelta","caída","desprendimiento","techo","gas"],
+     riesgoEsperado:["aplastamiento","golpe","muerte","fractura","lesión","intoxicación","atrapamiento"],severidadCorrecta:4,probabilidadCorrecta:3}],
+  ventilacion:[{id:"EV1",t:"IPERC Continuo – Ventilación",actividad:"Medición de gases en labor ciega sin ventilación",
+     peligroEsperado:["gas","monóxido","co","oxígeno","oxigeno","atmósfera","ventilación","humo"],
+     riesgoEsperado:["intoxicación","asfixia","gaseamiento","muerte","desmayo","pérdida de conciencia"],severidadCorrecta:4,probabilidadCorrecta:3}],
+  planta:[{id:"EP1",t:"IPERC Continuo – Planta",actividad:"Mantenimiento de faja transportadora en operación",
+     peligroEsperado:["atrapamiento","faja","parte móvil","movil","enganche","polea","energía"],
+     riesgoEsperado:["amputación","fractura","muerte","lesión","atrapamiento","aplastamiento"],severidadCorrecta:4,probabilidadCorrecta:3}],
+  mant_mecanico:[{id:"EMM1",t:"IPERC Continuo – Mantenimiento mecánico",actividad:"Cambio de neumático de un volquete",
+     peligroEsperado:["presión","presion","aro","neumático","neumatico","llanta","explosión","carga","gata"],
+     riesgoEsperado:["golpe","aplastamiento","lesión","fractura","muerte","impacto","atrapamiento"],severidadCorrecta:4,probabilidadCorrecta:3}],
+  mant_electrico:[{id:"EMT1",t:"IPERC Continuo – Mantenimiento eléctrico",actividad:"Cambio de componente eléctrico sin bloqueo LOTO",
+     peligroEsperado:["electrocución","energía","corriente","arco eléctrico","tensión","eléctric"],
+     riesgoEsperado:["electrocución","muerte","quemadura","paro cardíaco","lesión","choque"],severidadCorrecta:4,probabilidadCorrecta:4}],
+  cocina:[{id:"EC1",t:"IPERC Continuo – Cocina",actividad:"Manipulación de aceite caliente en cocina industrial",
+     peligroEsperado:["quemadura","aceite","calor","fuego","salpicadura","caliente"],
+     riesgoEsperado:["quemadura","lesión","incendio","daño"],severidadCorrecta:3,probabilidadCorrecta:3}],
+  campamento:[{id:"ECA1",t:"IPERC Continuo – Campamento",actividad:"Limpieza de baños con productos químicos",
+     peligroEsperado:["químico","quimico","lejía","lejia","cloro","detergente","piso mojado","resbal","gases"],
+     riesgoEsperado:["intoxicación","quemadura","irritación","caída","resbalón","lesión","dermatitis","alergia"],severidadCorrecta:2,probabilidadCorrecta:3}],
+  transporte:[{id:"ET1",t:"IPERC Continuo – Transporte",actividad:"Conducción de camioneta en vía de mina con neblina",
+     peligroEsperado:["neblina","visibilidad","vía","curva","pendiente","velocidad","equipo","vehículo"],
+     riesgoEsperado:["choque","volcadura","atropello","colisión","muerte","despiste","lesión"],severidadCorrecta:4,probabilidadCorrecta:3}],
+  almacen:[{id:"EAL1",t:"IPERC Continuo – Almacén",actividad:"Apilamiento manual de sacos de 50 kg",
+     peligroEsperado:["sobreesfuerzo","carga","peso","postura","caída de carga","saco"],
+     riesgoEsperado:["lumbalgia","lesión","fractura","aplastamiento","musculoesquelético","dolor"],severidadCorrecta:3,probabilidadCorrecta:3}],
+  construccion:[{id:"ECC1",t:"IPERC Continuo – Construcción civil",actividad:"Trabajo en andamio a 4 metros de altura",
+     peligroEsperado:["caída","altura","andamio","desequilibrio","borde"],
+     riesgoEsperado:["fractura","muerte","lesión","traumatismo","golpe"],severidadCorrecta:4,probabilidadCorrecta:3}],
+  ingenieria:[{id:"EI1",t:"IPERC Continuo – Ingeniería / Topografía",actividad:"Levantamiento topográfico en rampa con tránsito de equipos",
+     peligroEsperado:["equipo","scoop","volquete","tránsito","transito","vehículo","roca","punto ciego"],
+     riesgoEsperado:["atropello","golpe","aplastamiento","muerte","lesión","choque"],severidadCorrecta:4,probabilidadCorrecta:3}],
+  sso:[{id:"ES1",t:"IPERC Continuo – Inspección SSO",actividad:"Inspección de labor en interior mina después de la voladura",
+     peligroEsperado:["gases","gas","roca","tiro cortado","explosivo","oxígeno","oxigeno","humo"],
+     riesgoEsperado:["intoxicación","aplastamiento","muerte","golpe","gaseamiento","lesión","asfixia"],severidadCorrecta:4,probabilidadCorrecta:3}],
+  administracion:[{id:"EAD1",t:"IPERC Continuo – Oficina",actividad:"Trabajo prolongado frente a la computadora",
+     peligroEsperado:["postura","pantalla","silla","sedentarismo","repetitivo","iluminación","teclado"],
+     riesgoEsperado:["lumbalgia","dolor","trastorno","fatiga visual","tendinitis","musculoesquelético","lesión","estrés"],severidadCorrecta:2,probabilidadCorrecta:3}],
+  general:[{id:"EG1",t:"IPERC Continuo – General",actividad:"Trabajo en altura (más de 1.8 m) sin arnés",
      peligroEsperado:["caída","altura","precipitación"],
-     riesgoEsperado:["fractura","muerte","lesión","traumatismo","golpe"],
-     severidadCorrecta:4,probabilidadCorrecta:4}
-  ]
+     riesgoEsperado:["fractura","muerte","lesión","traumatismo","golpe"],severidadCorrecta:4,probabilidadCorrecta:4}]
 };
 
 /* ======================================================
-   PREGUNTAS ABIERTAS OBLIGATORIAS (3 fijas)
+   PREGUNTAS ABIERTAS OBLIGATORIAS (3 fijas – Anexo 04)
 ====================================================== */
 const ABIERTAS_FIJAS = [
   {id:"A1",tipo:"open",t:"Anexo 04 – Temas de inducción",
@@ -711,11 +1162,11 @@ const ABIERTAS_FIJAS = [
   {id:"A2",tipo:"open",t:"Anexo 04 – Duración y vigencia",
    q:"Según el Anexo 04 del D.S. 024-2016-EM, ¿cuánto tiempo dura como mínimo la inducción básica y cuánto tiempo tiene de vigencia?",
    hint:"Duración mínima: horas. Vigencia: meses/años para la misma unidad minera.",
-   keywords:[["8 hora","ocho hora"],["1 año","un año","12 mes","doce mes"]]},
+   keywords:[["8 hora","ocho hora","8h","8 h"],["1 año","un año","12 mes","doce mes","1 ano","un ano"]]},
   {id:"A3",tipo:"open",t:"Derechos del trabajador – Peligro inminente",
-   q:"Como trabajador minero, si identificas un peligro inminente que no puedes controlar, ¿qué debes hacer según el D.S. 024-2016-EM? Describe los pasos.",
+   q:"Como trabajador, si identificas un peligro inminente que no puedes controlar, ¿qué debes hacer según el D.S. 024-2016-EM? Describe los pasos.",
    hint:"Paralizar, reportar al supervisor, sin represalias...",
-   keywords:[["paraliz","detener","parar","suspender"],["report","avisa","comunic","supervisor","jefe"],["no represalia","sin represalia","derecho"]]}
+   keywords:[["paraliz","detener","parar","suspender","retir"],["report","avisa","comunic","supervisor","jefe","inform"],["no represalia","sin represalia","derecho","decir no"]]}
 ];
 
 /* ======================================================
@@ -727,7 +1178,8 @@ function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
 
 function evalOpen(resp,keywords){
   const r=norm(resp);
@@ -735,7 +1187,6 @@ function evalOpen(resp,keywords){
   for(const g of keywords){if(g.some(kw=>r.includes(norm(kw))))hits++;}
   return hits>=Math.ceil(keywords.length/2);
 }
-
 function evalIPERC(peligro,riesgo,sev,prob,esp){
   const p=norm(peligro),r=norm(riesgo);
   const pOk=esp.peligroEsperado.some(kw=>p.includes(norm(kw)));
@@ -744,7 +1195,6 @@ function evalIPERC(peligro,riesgo,sev,prob,esp){
   const prOk=parseInt(prob)>=esp.probabilidadCorrecta-1;
   return{pOk,rOk,sOk,prOk,correcto:pOk&&rOk&&sOk&&prOk};
 }
-
 function nivelRiesgo(s,p){
   const v=s*p;
   if(v<=4)return{txt:"BAJO",cls:"nivel-bajo"};
@@ -752,7 +1202,6 @@ function nivelRiesgo(s,p){
   if(v<=12)return{txt:"ALTO",cls:"nivel-alto"};
   return{txt:"CRÍTICO",cls:"nivel-critico"};
 }
-
 const TIPO_LABEL={
   multiple:{txt:"Opción múltiple",cls:"tipo-multiple"},
   vf:{txt:"Verdadero / Falso",cls:"tipo-vf"},
@@ -762,90 +1211,248 @@ const TIPO_LABEL={
 };
 
 /* ======================================================
-   ESTADO
+   SELECCIÓN DE PREGUNTAS POR ÁREA Y NIVEL
 ====================================================== */
-let examen=[],idx=0,colab={},intentoActual=1,areaDetectada="general";
+function aplica(q,area,nivel){return q.n<=nivel&&(q.ar===T||q.ar.includes(area));}
+
+/* Elige k preguntas priorizando las del nivel del puesto (60 %) y evitando las del intento anterior */
+function elegir(pool,k,nivel,prevIds,usados){
+  let base=pool.filter(q=>!usados.has(q.id));
+  const fresh=base.filter(q=>!prevIds.includes(q.id));
+  if(fresh.length>=k)base=fresh;
+  const exact=shuffle(base.filter(q=>q.n===nivel));
+  const lower=shuffle(base.filter(q=>q.n<nivel)).sort((x,y)=>y.n-x.n); // del nivel más cercano hacia abajo
+  const nEx=Math.min(exact.length,nivel===1?k:Math.ceil(k*(nivel>=3?0.7:0.6)));
+  let res=exact.slice(0,nEx).concat(lower.slice(0,k-nEx));
+  if(res.length<k)res=res.concat(exact.slice(nEx,nEx+(k-res.length)));
+  res.forEach(q=>usados.add(q.id));
+  return res;
+}
+
+function armarExamen(area,nivel,prevIds){
+  const elig=BANCO.filter(q=>aplica(q,area,nivel));
+  const porCat=c=>elig.filter(q=>q.cat===c);
+  const usados=new Set();
+  let sel=[];
+  // 1) Área específica, 2) riesgos críticos y reglas de oro, 3) fuego/extintores/emergencias, 4) Anexo 04 / normativa
+  sel=sel.concat(elegir(porCat("area"),CONFIG.DIST.area,nivel,prevIds,usados));
+  // al menos 1 "relacionar" de riesgos críticos (peligro ↔ riesgo / riesgo ↔ control)
+  const rcRel=porCat("rc").filter(q=>q.tipo==="relacionar");
+  const r1=elegir(rcRel,1,nivel,prevIds,usados);
+  sel=sel.concat(r1);
+  sel=sel.concat(elegir(porCat("rc"),CONFIG.DIST.rc-r1.length,nivel,prevIds,usados));
+  sel=sel.concat(elegir(porCat("fuego"),CONFIG.DIST.fuego,nivel,prevIds,usados));
+  sel=sel.concat(elegir(porCat("core"),CONFIG.DIST.core,nivel,prevIds,usados));
+  // Relleno si algún grupo no alcanzó
+  if(sel.length<CONFIG.TOTAL_OPCION)sel=sel.concat(elegir(elig,CONFIG.TOTAL_OPCION-sel.length,nivel,prevIds,usados));
+  // Variedad mínima: 2 V/F y 2 relacionar
+  const asegurar=(tipo,min)=>{
+    let falta=min-sel.filter(q=>q.tipo===tipo).length;
+    while(falta>0){
+      const cand=elegir(elig.filter(q=>q.tipo===tipo),1,nivel,prevIds,usados)[0];
+      const idx=sel.map((q,i)=>[q,i]).reverse().find(([q])=>q.tipo==="multiple"&&q.cat==="core");
+      if(!cand||!idx)break;
+      sel[idx[1]]=cand;falta--;
+    }
+  };
+  asegurar("vf",2);asegurar("relacionar",2);
+  return sel.slice(0,CONFIG.TOTAL_OPCION);
+}
+
+function prepararPregunta(p){
+  if(p.tipo==="multiple"){const ord=shuffle([0,1,2,3]);return{...p,o:ord.map(i=>p.o[i]),a:ord.indexOf(p.a),r:null,correcto:null};}
+  if(p.tipo==="vf"){const st=shuffle(p.stmts);return{...p,stmts:st,respVF:st.map(()=>null),r:null,correcto:null};}
+  if(p.tipo==="relacionar")return{...p,derechasShuf:shuffle([...new Set(p.pares.map(x=>x.der))]),selecciones:p.pares.map(()=>null),r:null,correcto:null};
+  return{...p,r:null,correcto:null};
+}
 
 /* ======================================================
-   INICIO
+   ESTADO
 ====================================================== */
-$("b-elegir").onclick=async()=>{
+let examen=[],idx=0,colab={},intentoActual=1,areaSel="general",nivelSel=1,sesionDni="";
+let enExamen=false,emgUsado=false,cerrando=false,wakeLock=null;
+const MAX_INTENTOS=2;
+const K_HIST=d=>"anexo04_hist_"+d, K_CURSO=d=>"anexo04_curso_"+d, K_PEND="anexo04_pendientes", K_SES="anexo04_sesion";
+
+function guardarCurso(){
+  if(!sesionDni||!examen.length)return;
+  lsSet(K_CURSO(sesionDni),{colab,intentoActual,areaSel,nivelSel,examen,idx,emgUsado,pausado:false,inicio:Date.now()});
+}
+function mostrar(sec){["s-login","s-inicio","s-resume","s-examen","s-result"].forEach(s=>$(s).classList.toggle("hidden",s!==sec));window.scrollTo({top:0});}
+
+/* ======================================================
+   LOGIN (usuario y contraseña = DNI)
+====================================================== */
+["lgUser","lgPass"].forEach(id=>$(id).addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,8);}));
+$("b-verpw").onclick=()=>{const i=$("lgPass");const v=i.type==="password";i.type=v?"text":"password";$("b-verpw").textContent=v?"Ocultar":"Mostrar";};
+$("f-login").onsubmit=ev=>{
+  ev.preventDefault();
+  const u=$("lgUser").value.trim(),p=$("lgPass").value.trim(),e=$("e-login");
+  if(!/^\d{8}$/.test(u)){e.textContent="El usuario debe ser tu DNI de 8 números.";return;}
+  if(!/^\d{8}$/.test(p)){e.textContent="La contraseña debe ser tu DNI de 8 números.";return;}
+  if(u!==p){e.textContent="Usuario o contraseña incorrectos. Recuerda: ambos son tu número de DNI.";$("lgPass").value="";return;}
+  e.textContent="";
+  iniciarSesion(u);
+};
+function iniciarSesion(dni){
+  sesionDni=dni;
+  try{sessionStorage.setItem(K_SES,dni);}catch(e){}
+  $("ubDni").textContent="DNI "+dni;$("userbar").classList.remove("hidden");
+  $("dni").value=dni;
+  const curso=lsGet(K_CURSO(dni),null);
+  if(curso&&curso.examen&&curso.examen.length){
+    ({colab,intentoActual,areaSel,nivelSel,examen,idx}=curso);emgUsado=!!curso.emgUsado;
+    if(curso.pausado){
+      $("resumeTxt").textContent=`Intento N.° ${intentoActual} · ${colab.nombre} · Saliste por emergencia en la pregunta ${idx+1} de ${examen.length}. Continúa tu examen; ya no tienes más salidas por emergencia.`;
+      mostrar("s-resume");
+    } else {
+      // Salió de la página sin usar la salida por emergencia: se cierra y se califica
+      terminar("salida");
+    }
+  } else {mostrar("s-inicio");pintarIntentos();}
+  enviarPendientes();
+}
+$("b-continuar").onclick=()=>{iniciarModoExamen();mostrar("s-examen");pintar();};
+$("b-salir").onclick=()=>{
+  if(enExamen){$("m-emg").classList.remove("hidden");return;}
+  try{sessionStorage.removeItem(K_SES);}catch(e){}
+  location.reload();
+};
+
+/* ======================================================
+   DATOS DEL COLABORADOR: ÁREA Y PUESTO
+====================================================== */
+$("areaSel").innerHTML+=Object.entries(AREAS).map(([k,a])=>`<option value="${k}">${esc(a.label)}</option>`).join("");
+$("areaSel").onchange=()=>{
+  const a=AREAS[$("areaSel").value];const ps=$("puestoSel");
+  $("otroBox").classList.add("hidden");
+  if(!a){ps.innerHTML='<option value="">-- Primero elige tu área --</option>';ps.disabled=true;return;}
+  ps.disabled=false;
+  ps.innerHTML='<option value="">-- Selecciona tu puesto --</option>'+
+    a.puestos.map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join("")+'<option value="otro">Otro puesto (especificar)</option>';
+};
+$("puestoSel").onchange=()=>{$("otroBox").classList.toggle("hidden",$("puestoSel").value!=="otro");};
+
+function pintarIntentos(){
+  const h=lsGet(K_HIST(sesionDni),[]);
+  const chips=[];
+  for(let i=0;i<MAX_INTENTOS;i++){
+    const x=h[i];
+    chips.push(x?`<span class="chip" style="${x.aprobado?'background:var(--ok-bg);border-color:var(--ok);color:var(--ok)':'background:var(--bad-bg);border-color:var(--bad);color:var(--bad)'}">Intento ${i+1}: ${x.nota}/20 ${x.aprobado?'✔':'✘'}</span>`
+                :`<span class="chip">Intento ${i+1}: disponible</span>`);
+  }
+  $("attempts").innerHTML=chips.join("");
+  const bl=bloqueoIntentos(h);
+  if(bl){$("bloqueo").innerHTML=bl;$("bloqueo").classList.remove("hidden");$("b-elegir").disabled=true;}
+}
+function bloqueoIntentos(h){
+  if(h.some(x=>x.aprobado))return "✅ Ya aprobaste esta evaluación. No necesitas otro intento. Si requieres tu constancia, acércate al Área de SSO.";
+  if(h.length>=MAX_INTENTOS)return "⛔ Ya utilizaste tus 2 intentos permitidos. Acércate al Área de SSO para recibir refuerzo y la programación de una nueva inducción.";
+  return "";
+}
+
+$("b-elegir").onclick=()=>{
   const g=id=>$(id).value.trim();
-  const nombre=g("nombre"),dni=g("dni"),empresa=g("empresa"),cargo=g("cargo"),area=g("area");
+  const nombre=g("nombre"),dni=sesionDni,empresa=g("empresa"),ak=g("areaSel"),pv=g("puestoSel");
   const e=$("e-inicio");
   if(nombre.length<5){e.textContent="Escribe tus apellidos y nombres completos.";return;}
-  if(!/^\d{8}$/.test(dni)){e.textContent="El DNI debe tener 8 números.";return;}
+  if(!/^\d{8}$/.test(dni)){e.textContent="Sesión no válida. Vuelve a ingresar con tu DNI.";return;}
   if(empresa.length<2){e.textContent="Escribe el nombre de tu empresa.";return;}
-  if(cargo.length<2){e.textContent="Escribe tu ocupación.";return;}
-  if(area.length<2){e.textContent="Escribe tu área de trabajo.";return;}
+  if(!AREAS[ak]){e.textContent="Selecciona tu área de trabajo.";return;}
+  if(pv===""){e.textContent="Selecciona tu puesto u ocupación.";return;}
+  let cargo,nivel;
+  if(pv==="otro"){
+    cargo=g("puestoOtro");nivel=parseInt(g("nivelOtro"));
+    if(cargo.length<2){e.textContent="Escribe tu puesto.";return;}
+    if(!nivel){e.textContent="Indica el tipo de puesto.";return;}
+  } else {const p=AREAS[ak].puestos[+pv];cargo=p[0];nivel=p[1];}
   e.textContent="";
-  colab={nombre,dni,empresa,cargo,area};
-  areaDetectada=detectarArea(area+" "+cargo);
+  colab={nombre,dni,empresa,cargo,area:AREAS[ak].label};
+  areaSel=ak;nivelSel=nivel;
 
-  const historial=lsGet("anexo04_hist_"+dni,[]);
+  const historial=lsGet(K_HIST(dni),[]);
+  const bl=bloqueoIntentos(historial);
+  if(bl){e.textContent="";$("bloqueo").innerHTML=bl;$("bloqueo").classList.remove("hidden");return;}
   intentoActual=historial.length+1;
+  const prevIds=historial.length?(historial[historial.length-1].ids||[]):[];
 
-  const btn=$("b-elegir");btn.disabled=true;btn.textContent="Preparando examen…";
+  const pregBase=armarExamen(areaSel,nivelSel,prevIds).map(prepararPregunta);
 
-  // Separar preguntas por tipo para garantizar variedad
-  const multiples=BANCO.filter(p=>p.tipo==="multiple");
-  const vfs=BANCO.filter(p=>p.tipo==="vf");
-  const relacionar=BANCO.filter(p=>p.tipo==="relacionar");
-
-  // IDs del intento anterior para no repetir
-  const prevIds=historial.length>0?historial[historial.length-1].ids:[];
-
-  function elegirSin(pool,n){
-    let disponibles=pool.filter(p=>!prevIds.includes(p.id));
-    if(disponibles.length<n)disponibles=pool;
-    return shuffle(disponibles).slice(0,n);
-  }
-
-  // Distribución de las 16 preguntas:
-  // 10 opción múltiple + 3 V/F + 2 relacionar + 1 comodín múltiple = 16
-  const selMultiple=elegirSin(multiples,11);
-  const selVF=elegirSin(vfs,3);
-  const selRel=elegirSin(relacionar,2);
-  const selBase=[...selMultiple,...selVF,...selRel];
-
-  // Construir preguntas de opción múltiple con opciones mezcladas
-  const pregBase=selBase.map(p=>{
-    if(p.tipo==="multiple"){
-      const ord=shuffle([0,1,2,3]);
-      return{...p,o:ord.map(i=>p.o[i]),a:ord.indexOf(p.a),r:null,correcto:null};
-    }
-    if(p.tipo==="vf"){
-      return{...p,respVF:p.stmts.map(()=>null),r:null,correcto:null};
-    }
-    if(p.tipo==="relacionar"){
-      const derechas=shuffle(p.pares.map(x=>x.der));
-      return{...p,derechasShuf:derechas,selecciones:p.pares.map(()=>null),r:null,correcto:null};
-    }
-    return{...p,r:null,correcto:null};
-  });
-
-  // IPERC continuo adaptado al área
-  const ipercs=ESPECIALES_POR_AREA[areaDetectada]||ESPECIALES_POR_AREA.general;
-  const ipercEsp={...ipercs[0],tipo:"iperc",r:null,correcto:null,iperData:null,iperEval:null};
-
-  // 3 preguntas abiertas fijas
+  // IPERC continuo adaptado al área (evita repetir el del intento anterior si hay más de uno)
+  const lista=ESPECIALES_POR_AREA[areaSel]||ESPECIALES_POR_AREA.general;
+  const ipList=lista.filter(x=>!prevIds.includes(x.id));
+  const ip=(ipList.length?ipList:lista)[randInt((ipList.length?ipList:lista).length)];
+  const ipercEsp={...ip,tipo:"iperc",q:"Completa el IPERC continuo de la siguiente actividad:",r:null,correcto:null,iperData:null,iperEval:null};
   const abiertas=ABIERTAS_FIJAS.map(a=>({...a,r:null,correcto:null,resp:""}));
 
-  // Mezclar todo: 16 base + 1 iperc + 3 abiertas = 20
   examen=shuffle([...pregBase,ipercEsp,...abiertas]);
+  idx=0;
 
-  btn.classList.add("hidden");
-  ["nombre","dni","empresa","cargo","area"].forEach(id=>$(id).disabled=true);
-  const areaTxt=areaDetectada==="general"?"área general":areaDetectada.charAt(0).toUpperCase()+areaDetectada.slice(1);
-  $("readyTxt").textContent=`✅ Listo. 20 preguntas preparadas para ti (${areaTxt}) — Intento N.° ${intentoActual}.`;
+  $("b-elegir").classList.add("hidden");
+  ["nombre","empresa","areaSel","puestoSel","puestoOtro","nivelOtro"].forEach(id=>$(id).disabled=true);
+  $("readyTxt").innerHTML=`✅ Listo. ${examen.length} preguntas preparadas para ti — Intento N.° ${intentoActual}.<br>
+    <span class="chip">${esc(AREAS[areaSel].label)}</span><span class="chip">${esc(cargo)}</span><span class="chip${nivelSel===4?' nivel4':''}">Nivel ${NIVEL_TXT[nivelSel]}</span>`;
   $("ready").classList.remove("hidden");
 };
 
 $("b-empezar").onclick=()=>{
-  idx=0;
-  $("s-inicio").classList.add("hidden");
-  $("s-examen").classList.remove("hidden");
-  pintar();
+  const b=$("avBody");b.scrollTop=0;$("avChk").checked=false;$("avChk").disabled=true;$("avSi").disabled=true;$("avHint").classList.remove("hidden");
+  $("m-aviso").classList.remove("hidden");setTimeout(revisarScroll,50);
+};
+function revisarScroll(){
+  const b=$("avBody");
+  if(b.scrollTop+b.clientHeight>=b.scrollHeight-24){$("avChk").disabled=false;$("avHint").classList.add("hidden");}
+}
+$("avBody").addEventListener("scroll",revisarScroll);
+$("avChk").onchange=()=>{$("avSi").disabled=!$("avChk").checked;};
+$("avNo").onclick=()=>$("m-aviso").classList.add("hidden");
+$("avSi").onclick=()=>{
+  $("m-aviso").classList.add("hidden");
+  if(!examen.length)return;
+  idx=0;emgUsado=false;guardarCurso();
+  iniciarModoExamen();mostrar("s-examen");pintar();
+};
+
+/* ======================================================
+   MODO EXAMEN PROTEGIDO
+====================================================== */
+async function iniciarModoExamen(){
+  enExamen=true;cerrando=false;
+  document.body.classList.add("locked");
+  $("b-emg").disabled=emgUsado;
+  $("b-emg").textContent=emgUsado?"🚨 Emergencia ya utilizada":"🚨 Salida por emergencia";
+  try{history.pushState({examen:1},"",location.href);}catch(e){}
+  try{const el=document.documentElement;if(el.requestFullscreen)await el.requestFullscreen({navigationUI:"hide"});}catch(e){}
+  try{if("wakeLock" in navigator)wakeLock=await navigator.wakeLock.request("screen");}catch(e){}
+}
+function salirModoExamen(){
+  enExamen=false;
+  document.body.classList.remove("locked");
+  try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}
+  try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}
+}
+/* Si sale de la página (otra app, otra pestaña, inicio, recarga o cierre): se cierra y se califica */
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&enExamen&&!cerrando)terminar("salida");});
+window.addEventListener("pagehide",()=>{if(enExamen&&!cerrando)terminar("salida");});
+/* Botón "atrás" del celular: no permite salir */
+window.addEventListener("popstate",()=>{if(enExamen){try{history.pushState({examen:1},"",location.href);}catch(e){}avisoLock("No puedes salir del examen. Usa «Salida por emergencia» solo si es una emergencia real.");}});
+/* Si sale de pantalla completa, se le pide volver */
+document.addEventListener("fullscreenchange",()=>{if(enExamen&&!document.fullscreenElement)avisoLock("Saliste de pantalla completa. Toca cualquier respuesta para continuar; no cambies de aplicación o el examen se cerrará.");});
+document.addEventListener("click",()=>{if(enExamen&&!document.fullscreenElement&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen({navigationUI:"hide"}).catch(()=>{});}},true);
+/* Sin copiar, pegar ni menú contextual durante el examen */
+["copy","cut","paste","contextmenu","dragstart"].forEach(t=>document.addEventListener(t,e=>{if(enExamen){e.preventDefault();if(t==="paste")avisoLock("No se permite pegar texto en el examen.");}}));
+function avisoLock(t){const l=document.querySelector(".lockinfo");if(!l)return;l.innerHTML="<i style='background:var(--bad)'></i><b style='color:var(--bad)'>"+esc(t)+"</b>";clearTimeout(avisoLock.t);avisoLock.t=setTimeout(()=>{l.innerHTML="<i></i>Examen protegido · no salgas de esta pantalla";},6000);}
+/* Salida por emergencia (1 sola vez) */
+$("b-emg").onclick=()=>{if(!emgUsado)$("m-emg").classList.remove("hidden");};
+$("emgNo").onclick=()=>$("m-emg").classList.add("hidden");
+$("emgSi").onclick=()=>{
+  if(emgUsado)return;
+  emgUsado=true;cerrando=true;
+  lsSet(K_CURSO(sesionDni),{colab,intentoActual,areaSel,nivelSel,examen,idx,emgUsado:true,pausado:true,emergencia:new Date().toISOString()});
+  salirModoExamen();
+  try{sessionStorage.removeItem(K_SES);}catch(e){}
+  $("m-emg").classList.add("hidden");
+  document.querySelector("main").innerHTML='<section class="card accent"><h2>🚨 Saliste por emergencia</h2><p class="lead">Tus respuestas quedaron guardadas. Cuando la emergencia termine, vuelve a ingresar con tu DNI para continuar desde la pregunta '+(idx+1)+'. Ya no tendrás otra salida por emergencia.</p><button class="btn wide" onclick="location.reload()">Volver al inicio</button></section>';
 };
 
 /* ======================================================
@@ -856,20 +1463,21 @@ function pintar(){
   $("pTxt").textContent=`Pregunta ${idx+1} de ${examen.length}`;
   $("pBar").style.width=(idx/examen.length*100)+"%";
   $("qTema").textContent=p.t||"";
-  $("qTxt").textContent=p.tipo==="iperc"?p.q:p.q;
+  $("qTxt").textContent=p.q||"";
   $("intentoBadge").textContent=`Intento N.° ${intentoActual}`;
+  $("nivelBadge").textContent=`Nivel ${NIVEL_TXT[nivelSel]||""}`;
+  $("nivelBadge").style.background=nivelSel===4?"#7B1D1D":"";
   const tl=TIPO_LABEL[p.tipo]||TIPO_LABEL.multiple;
   $("qTipoBadge").textContent=tl.txt;
   $("qTipoBadge").className="tipo-badge "+tl.cls;
   $("b-sig").disabled=true;
-  $("b-sig").textContent=idx===examen.length-1?"Terminar examen":"Siguiente";
-
+  $("b-sig").textContent=idx===examen.length-1?"Terminar examen":"Siguiente ›";
+  $("b-ant").disabled=idx===0;
   if(p.tipo==="multiple") pintarMultiple(p);
   else if(p.tipo==="vf") pintarVF(p);
   else if(p.tipo==="relacionar") pintarRelacionar(p);
   else if(p.tipo==="iperc") pintarIPERC(p);
   else if(p.tipo==="open") pintarOpen(p);
-
   window.scrollTo({top:0});
 }
 
@@ -885,6 +1493,7 @@ function pintarMultiple(p){
     inp.closest(".opt").classList.add("sel");
     $("b-sig").disabled=false;
   });
+  if(p.r!==null)$("b-sig").disabled=false;
 }
 
 function pintarVF(p){
@@ -898,17 +1507,14 @@ function pintarVF(p){
     </div>`).join("");
   $("qOpts").querySelectorAll(".vf-btn").forEach(btn=>{
     btn.onclick=()=>{
-      const i=+btn.dataset.idx;
-      const v=btn.dataset.val==="true";
+      const i=+btn.dataset.idx,v=btn.dataset.val==="true";
       p.respVF[i]=v;
-      // Actualizar visual
-      const stmtDiv=btn.closest(".vf-stmt");
-      stmtDiv.querySelectorAll(".vf-btn").forEach(b=>b.className="vf-btn");
+      btn.closest(".vf-stmt").querySelectorAll(".vf-btn").forEach(b=>b.className="vf-btn");
       btn.className="vf-btn "+(v?"sel-v":"sel-f");
-      // Habilitar siguiente si todos respondidos
       if(p.respVF.every(x=>x!==null)){p.r=1;$("b-sig").disabled=false;}
     };
   });
+  if(p.respVF.every(x=>x!==null))$("b-sig").disabled=false;
 }
 
 function pintarRelacionar(p){
@@ -926,21 +1532,23 @@ function pintarRelacionar(p){
           </div>`).join("")}
       </div>
       <div class="rel-col">
-        <h4>Descripción</h4>
+        <h4>Opciones</h4>
         ${p.derechasShuf.map(d=>`<div class="rel-item" style="background:#F8F9FA"><b>${esc(d)}</b></div>`).join("")}
       </div>
     </div>`;
   $("qOpts").querySelectorAll(".rel-select").forEach(sel=>{
     sel.onchange=()=>{
-      const i=+sel.dataset.idx;
-      p.selecciones[i]=sel.value||null;
+      p.selecciones[+sel.dataset.idx]=sel.value||null;
       if(p.selecciones.every(x=>x)){p.r=1;$("b-sig").disabled=false;}
       else{p.r=null;$("b-sig").disabled=true;}
     };
   });
+  if(p.selecciones.every(x=>x))$("b-sig").disabled=false;
 }
 
 function pintarIPERC(p){
+  const d=p.iperData||{};
+  const opt=(v,t,cur)=>`<option value="${v}"${cur==v?' selected':''}>${v} – ${t}</option>`;
   $("qOpts").innerHTML=`
     <div class="open-q">
       <p style="margin:0 0 8px;font-weight:600;color:var(--muted)">📋 Actividad: <b style="color:var(--ink)">${esc(p.actividad)}</b></p>
@@ -954,22 +1562,10 @@ function pintarIPERC(p){
           </tr></thead>
           <tbody><tr>
             <td style="font-weight:600;min-width:110px;font-size:13px">${esc(p.actividad)}</td>
-            <td><input type="text" id="ip_pel" placeholder="Describe el peligro..." value="${esc(p.iperData?p.iperData.peligro:'')}"></td>
-            <td><input type="text" id="ip_rie" placeholder="Describe el riesgo..." value="${esc(p.iperData?p.iperData.riesgo:'')}"></td>
-            <td><select id="ip_sev">
-              <option value="">--</option>
-              <option value="1"${p.iperData&&p.iperData.severidad==1?' selected':''}>1 – Leve</option>
-              <option value="2"${p.iperData&&p.iperData.severidad==2?' selected':''}>2 – Moderado</option>
-              <option value="3"${p.iperData&&p.iperData.severidad==3?' selected':''}>3 – Grave</option>
-              <option value="4"${p.iperData&&p.iperData.severidad==4?' selected':''}>4 – Fatal</option>
-            </select></td>
-            <td><select id="ip_pro">
-              <option value="">--</option>
-              <option value="1"${p.iperData&&p.iperData.probabilidad==1?' selected':''}>1 – Rara vez</option>
-              <option value="2"${p.iperData&&p.iperData.probabilidad==2?' selected':''}>2 – Posible</option>
-              <option value="3"${p.iperData&&p.iperData.probabilidad==3?' selected':''}>3 – Probable</option>
-              <option value="4"${p.iperData&&p.iperData.probabilidad==4?' selected':''}>4 – Casi segura</option>
-            </select></td>
+            <td><input type="text" id="ip_pel" placeholder="Describe el peligro..." value="${esc(d.peligro||'')}"></td>
+            <td><input type="text" id="ip_rie" placeholder="Describe el riesgo..." value="${esc(d.riesgo||'')}"></td>
+            <td><select id="ip_sev"><option value="">--</option>${opt(1,"Leve",d.severidad)}${opt(2,"Moderado",d.severidad)}${opt(3,"Grave",d.severidad)}${opt(4,"Fatal",d.severidad)}</select></td>
+            <td><select id="ip_pro"><option value="">--</option>${opt(1,"Rara vez",d.probabilidad)}${opt(2,"Posible",d.probabilidad)}${opt(3,"Probable",d.probabilidad)}${opt(4,"Casi segura",d.probabilidad)}</select></td>
             <td><div class="nivel" id="ip_niv">—</div></td>
           </tr></tbody>
         </table>
@@ -979,24 +1575,16 @@ function pintarIPERC(p){
         🟢 1–4 Bajo &nbsp;|&nbsp; 🟡 5–8 Medio &nbsp;|&nbsp; 🔴 9–12 Alto &nbsp;|&nbsp; ⛔ 13–16 Crítico
       </div>
     </div>`;
-
   function actualizarIPERC(){
-    const s=parseInt($("ip_sev").value)||0;
-    const pr=parseInt($("ip_pro").value)||0;
-    const niv=$("ip_niv");
+    const s=parseInt($("ip_sev").value)||0,pr=parseInt($("ip_pro").value)||0,niv=$("ip_niv");
     if(s&&pr){const n=nivelRiesgo(s,pr);niv.textContent=`${s*pr} – ${n.txt}`;niv.className="nivel "+n.cls;}
     else{niv.textContent="—";niv.className="nivel";}
     const pel=$("ip_pel").value.trim(),rie=$("ip_rie").value.trim();
-    if(pel.length>2&&rie.length>2&&s&&pr){
-      p.iperData={peligro:pel,riesgo:rie,severidad:s,probabilidad:pr};
-      p.r=1;$("b-sig").disabled=false;
-    }else{p.r=null;$("b-sig").disabled=true;}
+    if(pel.length>2&&rie.length>2&&s&&pr){p.iperData={peligro:pel,riesgo:rie,severidad:s,probabilidad:pr};p.r=1;$("b-sig").disabled=false;}
+    else{p.r=null;$("b-sig").disabled=true;}
   }
-  ["ip_pel","ip_rie","ip_sev","ip_pro"].forEach(id=>{
-    $(id).addEventListener("input",actualizarIPERC);
-    $(id).addEventListener("change",actualizarIPERC);
-  });
-  if(p.iperData) actualizarIPERC();
+  ["ip_pel","ip_rie","ip_sev","ip_pro"].forEach(id=>{$(id).addEventListener("input",actualizarIPERC);$(id).addEventListener("change",actualizarIPERC);});
+  if(p.iperData)actualizarIPERC();
 }
 
 function pintarOpen(p){
@@ -1013,30 +1601,34 @@ function pintarOpen(p){
   if(p.resp&&p.resp.length>10)$("b-sig").disabled=false;
 }
 
+$("b-ant").onclick=()=>{if(idx>0){idx--;guardarCurso();pintar();}};
 $("b-sig").onclick=()=>{
-  if(idx<examen.length-1){idx++;pintar();}
-  else terminar();
+  if(idx<examen.length-1){idx++;guardarCurso();pintar();}
+  else{
+    const sin=examen.filter(p=>p.r===null||p.r===undefined).length;
+    if(sin&&!confirm(`Tienes ${sin} pregunta(s) sin responder. ¿Terminar de todas formas?`))return;
+    terminar();
+  }
 };
+
+
 
 /* ======================================================
    RESULTADO
 ====================================================== */
-function terminar(){
+function terminar(motivo){
+  if(cerrando&&motivo==="salida")return;
+  cerrando=true;
+  const porSalida=motivo==="salida";
+  salirModoExamen();
   examen.forEach(p=>{
-    if(p.tipo==="multiple"){
-      p.correcto=p.r===p.a;
-    } else if(p.tipo==="vf"){
-      p.correcto=p.stmts.every((st,i)=>p.respVF[i]===st.correcto);
-    } else if(p.tipo==="relacionar"){
-      p.correcto=p.pares.every((par,i)=>p.selecciones[i]===par.der);
-    } else if(p.tipo==="iperc"){
-      if(p.iperData){
-        p.iperEval=evalIPERC(p.iperData.peligro,p.iperData.riesgo,p.iperData.severidad,p.iperData.probabilidad,p);
-        p.correcto=p.iperEval.correcto;
-      } else p.correcto=false;
-    } else if(p.tipo==="open"){
-      p.correcto=evalOpen(p.resp||"",p.keywords);
-    }
+    if(p.tipo==="multiple") p.correcto=p.r===p.a;
+    else if(p.tipo==="vf") p.correcto=p.stmts.every((st,i)=>p.respVF[i]===st.correcto);
+    else if(p.tipo==="relacionar") p.correcto=p.pares.every((par,i)=>p.selecciones[i]===par.der);
+    else if(p.tipo==="iperc"){
+      if(p.iperData){p.iperEval=evalIPERC(p.iperData.peligro,p.iperData.riesgo,p.iperData.severidad,p.iperData.probabilidad,p);p.correcto=p.iperEval.correcto;}
+      else p.correcto=false;
+    } else if(p.tipo==="open") p.correcto=evalOpen(p.resp||"",p.keywords);
   });
 
   const ok=examen.filter(p=>p.correcto).length;
@@ -1045,31 +1637,32 @@ function terminar(){
   const fecha=new Date();
   const fechaTxt=fecha.toLocaleString("es-PE",{dateStyle:"long",timeStyle:"short"});
 
-  const historial=lsGet("anexo04_hist_"+colab.dni,[]);
-  historial.push({
-    intento:intentoActual,fecha:fechaTxt,nota:ok,aprobado,
-    ids:examen.filter(p=>p.tipo==="multiple").map(p=>p.id)
-  });
-  lsSet("anexo04_hist_"+colab.dni,historial);
+  const historial=lsGet(K_HIST(colab.dni),[]);
+  historial.push({intento:intentoActual,fecha:fechaTxt,nota:ok,aprobado,ids:examen.map(p=>p.id)});
+  lsSet(K_HIST(colab.dni),historial);
+  lsDel(K_CURSO(colab.dni));
+  const resp=examen.filter(p=>p.r!==null&&p.r!==undefined).length;
+  if(porSalida){
+    $("rMotivo").innerHTML=`⛔ El examen se cerró automáticamente porque saliste de la página. Se calificó con ${resp} de ${examen.length} preguntas respondidas.`;
+    $("rMotivo").classList.remove("hidden");
+  }
 
-  $("s-examen").classList.add("hidden");
-  $("s-result").classList.remove("hidden");
+  mostrar("s-result");
   $("rNota").textContent=ok;
   $("rIntentoBadge").textContent=`Intento N.° ${intentoActual}`;
 
   const st=$("rEstado"),msg=$("rMsgSSO");
   if(aprobado){
-    st.textContent="✅ APROBADO";st.className="status ok";
-    msg.className="sso-msg ok";
+    st.textContent="✅ APROBADO";st.className="status ok";msg.className="sso-msg ok";
     msg.innerHTML="🎉 <b>¡Felicitaciones! Has aprobado la inducción básica.</b><br>Recuerda aplicar siempre lo aprendido en tu área de trabajo.";
   } else if(enObs){
-    st.textContent="⚠️ EN OBSERVACIÓN";st.className="status warn";
-    msg.className="sso-msg warn";
+    st.textContent="⚠️ EN OBSERVACIÓN";st.className="status warn";msg.className="sso-msg warn";
     msg.innerHTML="⚠️ <b>Tu puntaje está cerca del mínimo requerido.</b><br>📍 <b>Acércate al área de SSO</b> para recibir refuerzo antes de reintentar.";
   } else {
-    st.textContent="❌ DESAPROBADO";st.className="status no";
-    msg.className="sso-msg no";
-    msg.innerHTML="❌ <b>Has desaprobado esta evaluación.</b><br>📍 <b>Acércate al área de SSO</b> para orientación y programar un nuevo intento con preguntas diferentes.";
+    st.textContent="❌ DESAPROBADO";st.className="status no";msg.className="sso-msg no";
+    msg.innerHTML=intentoActual>=MAX_INTENTOS
+      ?"❌ <b>Has desaprobado esta evaluación y ya usaste tus 2 intentos.</b><br>📍 <b>Acércate al área de SSO</b> para recibir refuerzo y reprogramar tu inducción."
+      :"❌ <b>Has desaprobado esta evaluación.</b><br>📍 Tienes <b>1 intento más</b> con preguntas diferentes (nota mínima 16). Te recomendamos acercarte al área de SSO antes de reintentar.";
   }
 
   $("dNom").textContent=colab.nombre;$("dDni").textContent=colab.dni;
@@ -1078,40 +1671,32 @@ function terminar(){
   $("dOk").textContent=`${ok} de ${examen.length}`;
   $("dIntento").textContent=`N.° ${intentoActual}`;
 
-  // Revisión detallada
   $("rRev").innerHTML=examen.map((p,i)=>{
+    const b=p.correcto;
     if(p.tipo==="multiple"){
-      const b=p.correcto;
       return `<div class="rev ${b?'ok':'no'}"><p>${i+1}. ${esc(p.q)}</p>
-        <div class="r ${b?'g':'b'}">Tu respuesta: ${"ABCD"[p.r]}. ${esc(p.o[p.r])} ${b?'✔':'✘'}</div>
+        <div class="r ${b?'g':'b'}">Tu respuesta: ${p.r===null||p.r===undefined?'Sin responder':"ABCD"[p.r]+". "+esc(p.o[p.r])} ${b?'✔':'✘'}</div>
         ${b?'':`<div class="r g">Correcta: ${"ABCD"[p.a]}. ${esc(p.o[p.a])}</div>`}</div>`;
     }
     if(p.tipo==="vf"){
-      const b=p.correcto;
       return `<div class="rev ${b?'ok':'no'}"><p>${i+1}. ${esc(p.q)}</p>
-        ${p.stmts.map((st,j)=>{
-          const ok2=p.respVF[j]===st.correcto;
-          return `<div class="r ${ok2?'g':'b'}">${j+1}. "${esc(st.s)}" → Tu resp: ${p.respVF[j]===true?'VERDADERO':'FALSO'} ${ok2?'✔':'✘ (era: '+( st.correcto?'VERDADERO':'FALSO')+')'}</div>`;
-        }).join("")}</div>`;
+        ${p.stmts.map((st,j)=>{const ok2=p.respVF[j]===st.correcto;
+          return `<div class="r ${ok2?'g':'b'}">${j+1}. "${esc(st.s)}" → Tu resp: ${p.respVF[j]===true?'VERDADERO':p.respVF[j]===false?'FALSO':'Sin responder'} ${ok2?'✔':'✘ (era: '+(st.correcto?'VERDADERO':'FALSO')+')'}</div>`;}).join("")}</div>`;
     }
     if(p.tipo==="relacionar"){
-      const b=p.correcto;
       return `<div class="rev ${b?'ok':'no'}"><p>${i+1}. ${esc(p.q)}</p>
-        ${p.pares.map((par,j)=>{
-          const ok2=p.selecciones[j]===par.der;
-          return `<div class="r ${ok2?'g':'b'}">"${esc(par.izq)}" → Tu resp: "${esc(p.selecciones[j]||'—')}" ${ok2?'✔':'✘ (era: "'+esc(par.der)+'")'}</div>`;
-        }).join("")}</div>`;
+        ${p.pares.map((par,j)=>{const ok2=p.selecciones[j]===par.der;
+          return `<div class="r ${ok2?'g':'b'}">"${esc(par.izq)}" → Tu resp: "${esc(p.selecciones[j]||'—')}" ${ok2?'✔':'✘ (era: "'+esc(par.der)+'")'}</div>`;}).join("")}</div>`;
     }
     if(p.tipo==="iperc"){
-      const b=p.correcto;const ev=p.iperEval||{};const d=p.iperData||{};
+      const ev=p.iperEval||{},d=p.iperData||{};
       return `<div class="rev ${b?'ok':'no'}"><p>${i+1}. IPERC – ${esc(p.actividad)}</p>
         <div class="r ${ev.pOk?'g':'b'}">Peligro: "${esc(d.peligro||'—')}" ${ev.pOk?'✔':'✘'}</div>
         <div class="r ${ev.rOk?'g':'b'}">Riesgo: "${esc(d.riesgo||'—')}" ${ev.rOk?'✔':'✘'}</div>
-        <div class="r ${ev.sOk?'g':'b'}">Severidad: ${d.severidad||'—'} ${ev.sOk?'✔':'✘ (mínimo 3)'}</div>
-        <div class="r ${ev.prOk?'g':'b'}">Probabilidad: ${d.probabilidad||'—'} ${ev.prOk?'✔':'✘ (mínimo 3)'}</div></div>`;
+        <div class="r ${ev.sOk?'g':'b'}">Severidad: ${d.severidad||'—'} ${ev.sOk?'✔':'✘ (mínimo '+(p.severidadCorrecta-1)+')'}</div>
+        <div class="r ${ev.prOk?'g':'b'}">Probabilidad: ${d.probabilidad||'—'} ${ev.prOk?'✔':'✘ (mínimo '+(p.probabilidadCorrecta-1)+')'}</div></div>`;
     }
     if(p.tipo==="open"){
-      const b=p.correcto;
       return `<div class="rev ${b?'ok':'warn'}"><p>${i+1}. ${esc(p.q)}</p>
         <div class="r ${b?'g':'w'}">Tu respuesta: "${esc(p.resp||'')}" ${b?'✔ Aceptada':'⚠ Incompleta'}</div>
         ${b?'':`<div class="r g">Pista: ${esc(p.hint)}</div>`}</div>`;
@@ -1120,29 +1705,49 @@ function terminar(){
   }).join("");
 
   window.scrollTo({top:0});
+  // Mismas columnas de siempre en Google Sheets (no se agregan campos)
   guardar({
-    fecha:fechaTxt,intento:intentoActual,area:areaDetectada,
+    fecha:fechaTxt,intento:intentoActual,area:areaSel,
     dni:colab.dni,nombre:colab.nombre,empresa:colab.empresa,cargo:colab.cargo,areaTexto:colab.area,
     correctas:ok,total:examen.length,nota:ok,
-    estado:aprobado?"APROBADO":enObs?"EN OBSERVACION":"DESAPROBADO"
+    estado:(aprobado?"APROBADO":enObs?"EN OBSERVACION":"DESAPROBADO")+(porSalida?" - CERRADO POR SALIR":"")
   });
 }
 
+async function enviar(d){
+  const url=CONFIG.WEBAPP_URL+"?action=guardar&data="+encodeURIComponent(JSON.stringify(d));
+  const res=await fetch(url,{cache:"no-store",keepalive:true});
+  const j=await res.json();
+  if(!(j&&j.ok))throw new Error((j&&j.error)||"respuesta inválida");
+}
 async function guardar(d){
   const el=$("rGuardado");
   if(!CONFIG.WEBAPP_URL){el.innerHTML='<b style="color:var(--bad)">No se guardó: falta WEBAPP_URL.</b>';return;}
   el.textContent="Guardando resultado…";
-  try{
-    const url=CONFIG.WEBAPP_URL+"?action=guardar&data="+encodeURIComponent(JSON.stringify(d));
-    const res=await fetch(url,{cache:"no-store"});
-    const j=await res.json();
-    if(j&&j.ok){el.innerHTML='<b style="color:var(--ok)">✔ Resultado registrado en Google Sheets.</b>';return;}
-    throw new Error((j&&j.error)||"respuesta inválida");
-  }catch(err){
-    el.innerHTML='<b style="color:var(--bad)">✘ No se pudo registrar.</b> <button class="btn sec" id="b-reint">Reintentar</button>';
-    $("b-reint").onclick=()=>guardar(d);
+  agregarPendiente(d); // se guarda primero en el equipo por si se corta la conexión
+  enVuelo.add(firma(d));
+  for(let i=0;i<3;i++){
+    try{await enviar(d);quitarPendiente(d);enVuelo.delete(firma(d));el.innerHTML='<b style="color:var(--ok)">✔ Resultado registrado en Google Sheets.</b>';return;}
+    catch(err){await new Promise(r=>setTimeout(r,1500*(i+1)));}
   }
+  enVuelo.delete(firma(d));
+  el.innerHTML='<b style="color:var(--bad)">✘ No se pudo registrar (sin conexión).</b> Quedó guardado en este equipo y se enviará automáticamente. <button class="btn sec" id="b-reint">Reintentar</button>';
+  $("b-reint").onclick=()=>guardar(d);
 }
+const firma=d=>d.dni+"|"+d.intento+"|"+d.fecha;
+const enVuelo=new Set();
+function agregarPendiente(d){const l=lsGet(K_PEND,[]);if(!l.some(x=>firma(x)===firma(d))){l.push(d);lsSet(K_PEND,l);}}
+function quitarPendiente(d){lsSet(K_PEND,lsGet(K_PEND,[]).filter(x=>firma(x)!==firma(d)));}
+async function enviarPendientes(){
+  for(const d of lsGet(K_PEND,[])){if(enVuelo.has(firma(d)))continue;try{await enviar(d);quitarPendiente(d);}catch(e){break;}}
+}
+
+/* Al cargar: si ya había sesión en esta pestaña, retomarla */
+(function(){
+  let s=null;try{s=sessionStorage.getItem(K_SES);}catch(e){}
+  if(s&&/^\d{8}$/.test(s))iniciarSesion(s);
+  $("estadoBanco").textContent=`Banco de preguntas: ${BANCO.length} preguntas en ${Object.keys(AREAS).length} áreas y 4 niveles de dificultad.`;
+})();
 </script>
 </body>
 </html>
